@@ -1,0 +1,62 @@
+[
+  {
+    "name": "Kedarkantha",
+    "region": "Uttarakhand",
+    "url": "https://indiahikes.com/kedarkantha-trek",
+    "image": "/images/treks/kedarkantha-trek.jpg"
+  },
+  {
+    "name": "Valley of Flowers",
+    "region": "Uttarakhand",
+    "url": "https://indiahikes.com/valley-of-flowers-trek",
+    "image": "/images/treks/valley-of-flowers-trek.jpg"
+  },
+  {
+    "name": "Hampta Pass",
+    "region": "Himachal Pradesh",
+    "url": "https://indiahikes.com/hampta-pass",
+    "image": "/images/treks/hampta-pass.jpg"
+  },
+  {
+    "name": "Kashmir Great Lakes",
+    "region": "Jammu & Kashmir",
+    "url": "https://indiahikes.com/kashmir-great-lakes",
+    "image": "/images/treks/kashmir-great-lakes.jpg"
+  },
+  {
+    "name": "Goechala",
+    "region": "Sikkim",
+    "url": "https://indiahikes.com/goechala",
+    "image": "/images/treks/goechala.jpg"
+  },
+  {
+    "name": "Sandakphu",
+    "region": "West Bengal",
+    "url": "https://indiahikes.com/sandakphu-phalut",
+    "image": "/images/treks/sandakphu-phalut.jpg"
+  },
+  {
+    "name": "Har Ki Dun",
+    "region": "Uttarakhand",
+    "url": "https://indiahikes.com/har-ki-dun",
+    "image": "https://cdn.trekthehimalayas.com/images/HarKiDunTrek/GalleryMobile/Summer/290ddd03-42ea-4e98-9173-9560ef39844d_har%20ki%20dun%20gallery%20%20mobile%20%2818%29.webp"
+  },
+  {
+    "name": "Brahmatal",
+    "region": "Uttarakhand",
+    "url": "https://indiahikes.com/brahmatal-trek",
+    "image": "/images/treks/brahmatal-trek.jpg"
+  },
+  {
+    "name": "Kuari Pass",
+    "region": "Uttarakhand",
+    "url": "https://indiahikes.com/kuari-pass",
+    "image": "/images/treks/kuari-pass.jpg"
+  },
+  {
+    "name": "Dayara Bugyal",
+    "region": "Uttarakhand",
+    "url": "https://indiahikes.com/dayara-bugyal-trek",
+    "image": "https://images.prismic.io/indiahike/56400-Dayara-Bugyal-Indiahikes-Trekkers-walking-towards-Barnala-from-where-they-further-descend-down-to-Barsu-Swathi-Chatrapathy-1.jpg?auto=compress,format&w=640"
+  }
+]

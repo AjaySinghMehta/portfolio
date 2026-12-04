@@ -1,0 +1,3 @@
+App icon images: https://github.com/PuruVJ/macos-web/tree/main/public/app-icons
+Project license: LICENSE.txt (MIT). App names, logos and icons belong to their respective owners.
+Used to represent the corresponding simulated desktop apps in Mine's portfolio.

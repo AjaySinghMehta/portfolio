@@ -1,0 +1,2 @@
+# Small character models are stored directly in Git.
+*.glb -filter -diff -merge -text

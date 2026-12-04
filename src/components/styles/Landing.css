@@ -1,0 +1,396 @@
+.landing-section {
+  width: 100%;
+  max-width: var(--cMaxWidth);
+  margin: auto;
+  position: relative;
+  height: var(--vh);
+}
+.landing-container {
+  width: var(--cWidth);
+  margin: auto;
+  height: 100%;
+  position: relative;
+  max-width: var(--cMaxWidth);
+}
+.landing-circle1 {
+  top: 0%;
+  left: 0%;
+  z-index: 15;
+  position: fixed;
+  width: 300px;
+  height: 300px;
+  background-color: #fb8dff;
+  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.6);
+  filter: blur(60px);
+  border-radius: 50%;
+  animation: loadingCircle 5s linear infinite;
+}
+.nav-fade {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 130px;
+  background-image: linear-gradient(
+    0deg,
+    transparent,
+    var(--backgroundColor) 70%
+  );
+  pointer-events: none;
+  z-index: 12;
+  opacity: 0;
+  left: 0;
+}
+@keyframes loadingCircle {
+  0% {
+    transform: translate(-95%, -75%) rotateZ(0deg);
+  }
+  100% {
+    transform: translate(-95%, -75%) rotateZ(360deg);
+  }
+}
+
+.landing-circle2 {
+  top: 50%;
+  right: 0%;
+  transform: translate(calc(100% - 2px), -50%);
+  z-index: 9;
+  position: fixed;
+  display: none;
+  width: 300px;
+  height: 300px;
+  background-color: #fb8dff;
+  box-shadow: inset -50px 40px 50px rgba(84, 0, 255, 0.6);
+  filter: blur(50px);
+  border-radius: 50%;
+  animation: loadingCircle2 5s linear infinite;
+}
+@keyframes loadingCircle2 {
+  100% {
+    transform: translate(calc(100% - 2px), -50%) rotate(360deg);
+  }
+}
+.landing-video,
+.landing-image {
+  position: absolute;
+  bottom: 0;
+  height: 95%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.landing-image img {
+  height: 100%;
+  z-index: 2;
+  position: relative;
+}
+.character-rim {
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  z-index: 1;
+  background-color: #f59bf8;
+  transform: translate(-50%, 36%) scaleX(1.4);
+  box-shadow: inset 66px 35px 85px 0px rgba(85, 0, 255, 0.65);
+  filter: blur(50px);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, 100%) scale(1.4);
+  opacity: 0;
+}
+.character-model {
+  height: 80%;
+  height: 80vh;
+  position: absolute;
+  max-width: 1920px;
+  max-height: 1080px;
+  transform: translateX(-50%);
+  width: 100%;
+  left: 50%;
+  z-index: 0;
+  bottom: 50px;
+  pointer-events: inherit;
+}
+.character-model::after {
+  content: "";
+  width: 100vw;
+  height: 250px;
+  background-image: linear-gradient(
+    to bottom,
+    transparent,
+    var(--backgroundColor) 70%
+  );
+  bottom: -50px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  position: absolute;
+}
+.character-model::before {
+  content: "";
+  width: 100vw;
+  height: 700px;
+  background-color: var(--backgroundColor);
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9;
+  position: absolute;
+}
+.character-loaded .character-rim {
+  animation: backlight 3s forwards;
+  animation-delay: 0.3s;
+  opacity: 0;
+}
+.character-model canvas {
+  position: relative;
+  pointer-events: none;
+  z-index: 2;
+}
+.character-hover {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.landing-intro {
+  position: absolute;
+  z-index: 9;
+  top: 12%;
+  left: 0;
+}
+.landing-intro h2 {
+  margin: 0;
+  color: var(--accentColor);
+  font-size: 22px;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+.landing-intro h1 {
+  margin: 0;
+  letter-spacing: 2px;
+  font-size: 28px;
+  line-height: 28px;
+  font-weight: 500;
+  font-family: "Geist", sans-serif;
+}
+
+/* .landing-intro h1 span {
+   font-weight: 200; 
+} */
+
+.landing-info {
+  position: absolute;
+  right: 50%;
+  transform: translateX(50%);
+  bottom: 40px;
+  top: inherit;
+  z-index: 9;
+}
+.landing-info h3 {
+  font-size: 22px;
+  letter-spacing: 2px;
+  font-weight: 300;
+  color: var(--accentColor);
+  margin: 0;
+}
+.landing-info h2 {
+  margin: 0;
+  margin-top: -20px;
+  margin-left: 20px;
+  font-family: "Geist", sans-serif;
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 40px;
+  position: relative;
+  display: flex;
+  flex-wrap: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.landing-h2-info-1 {
+  position: absolute;
+  top: 0;
+}
+h2.landing-info-h2 {
+  color: #c481ff;
+  font-size: 42px;
+  width: 120%;
+  margin: 0;
+  font-family: "Geist", sans-serif;
+  font-weight: 600;
+  position: relative;
+  margin-left: -5px;
+}
+.landing-h2-2 {
+  position: absolute;
+  top: 0;
+}
+.landing-info-h2::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 120%;
+  z-index: 3;
+  background-image: linear-gradient(
+    0deg,
+    var(--backgroundColor) 40%,
+    rgba(0, 0, 0, 0) 110%
+  );
+  top: 0;
+  left: 0;
+}
+@media screen and (min-width: 500px) {
+  .landing-circle2 {
+    display: block;
+  }
+  .character-model {
+    z-index: 0;
+  }
+  .landing-info h3 {
+    font-size: 18px;
+  }
+  .landing-intro h2 {
+    font-size: 18px;
+  }
+  .landing-intro h1 {
+    font-size: 30px;
+    line-height: 30px;
+  }
+  .landing-info h2 {
+    font-size: 35px;
+    line-height: 40px;
+  }
+  h2.landing-info-h2 {
+    font-size: 38px;
+  }
+}
+@media screen and (min-width: 768px) {
+  .character-model {
+    height: 80vh;
+  }
+  .landing-intro h2 {
+    font-size: 25px;
+  }
+  .landing-intro h1 {
+    font-size: 40px;
+    line-height: 35px;
+  }
+  .landing-info h3 {
+    font-size: 25px;
+  }
+  .landing-info h2 {
+    font-size: 45px;
+    line-height: 42px;
+  }
+  h2.landing-info-h2 {
+    font-size: 55px;
+  }
+}
+@media screen and (min-width: 1025px) {
+  .character-model {
+    height: 100vh;
+    bottom: 0;
+    z-index: 11;
+    position: fixed;
+  }
+  .character-model::after,
+  .character-model::before {
+    display: none;
+  }
+  .landing-intro {
+    top: 50%;
+    left: auto;
+    right: 66%;
+    transform: translate(0%, -50%);
+  }
+
+  .landing-info {
+    bottom: auto;
+    top: 51%;
+    z-index: inherit;
+    text-align: left;
+    transform: translate(0%, -50%);
+    right: auto;
+    left: 66%;
+  }
+}
+@media screen and (min-width: 1200px) {
+  .landing-intro {
+    top: 50%;
+    left: auto;
+    right: 70%;
+    transform: translate(0%, -50%);
+  }
+
+  .landing-info {
+    bottom: auto;
+    top: 51%;
+    z-index: inherit;
+    text-align: left;
+    transform: translate(0%, -50%);
+    right: auto;
+    left: 70%;
+  }
+}
+@media screen and (min-width: 1600px) {
+  .landing-intro h2 {
+    font-size: 35px;
+  }
+  .landing-intro h1 {
+    font-size: 60px;
+    line-height: 55px;
+  }
+  .landing-info h3 {
+    font-size: 35px;
+  }
+  .landing-info h2 {
+    font-size: 65px;
+    line-height: 62px;
+  }
+  h2.landing-info-h2 {
+    font-size: 75px;
+  }
+}
+
+/* Slightly larger hero type; the rotating greeting does not move the name. */
+.landing-intro h2,.landing-info h3{font-size:25px}
+.landing-intro h1{font-size:32px;line-height:1.1}
+.landing-info h2{font-size:35px;line-height:44px;margin-top:-22px}
+h2.landing-info-h2{font-size:46px}
+.hero-greeting{white-space:nowrap}
+.greeting-word{display:inline-block;animation:greeting-arrive .35s ease-out both}
+@keyframes greeting-arrive{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:500px){.landing-intro h2,.landing-info h3{font-size:20px}.landing-intro h1{font-size:34px}.landing-info h2{font-size:39px}h2.landing-info-h2{font-size:42px}}
+@media(min-width:768px){.landing-intro h2,.landing-info h3{font-size:28px}.landing-intro h1{font-size:45px}.landing-info h2{font-size:50px;line-height:48px}h2.landing-info-h2{font-size:60px}}
+@media(min-width:1025px){.landing-intro{right:auto;left:calc(34% - 145px);width:240px}}
+@media(min-width:1200px){.landing-intro{left:calc(30% - 145px)}}
+@media(min-width:1600px){.landing-intro h2,.landing-info h3{font-size:39px}.landing-intro h1{font-size:66px;line-height:1.1}.landing-info h2{font-size:71px;line-height:68px}h2.landing-info-h2{font-size:82px}.landing-intro{left:calc(30% - 180px);width:300px}}
+@media(prefers-reduced-motion:reduce){.greeting-word{animation:none}}
+
+.landing-info h2.landing-info-h2{margin-top:0}
+/* One continuous pen-written greeting, with the old Mac-style glass sheen. */
+.landing-intro .hero-greeting{width:300px;height:105px;line-height:1;margin:0 0 7px;letter-spacing:0;white-space:normal}.hero-pen-word{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 1px 0 #ffffff55) drop-shadow(0 5px 9px #22122e80) drop-shadow(0 0 14px #c2a4ff26)}.hero-pen-word path{stroke-dasharray:1;stroke-dashoffset:1}.hero-pen-word.pen-playing path{animation:hero-pen-write var(--pen-time) var(--pen-delay) cubic-bezier(.4,0,.3,1) forwards}.hero-pen-word.pen-playing{animation:hero-word-cycle 4.4s both}.hero-self{font-size:18px;line-height:1.2;color:#b8a0d3;margin:7px 0 6px;letter-spacing:1px}.landing-intro h1{font-size:56px;line-height:1.08;letter-spacing:1px}.landing-info h3{font-size:31px;letter-spacing:1px}.landing-info h2{font-size:60px;line-height:60px;margin-top:-25px;letter-spacing:0}h2.landing-info-h2{font-size:71px;line-height:70px}.landing-info h2.landing-info-h2{margin-top:0}
+@keyframes hero-pen-write{to{stroke-dashoffset:0}}@keyframes hero-word-cycle{0%{opacity:0}5%,100%{opacity:1}}
+@media(min-width:1025px){.landing-intro{left:calc(30% - 240px);width:300px}.landing-info{left:70%;right:auto}.landing-info h2{margin-left:5px}}
+@media(min-width:1600px){.landing-intro{left:calc(30% - 280px);width:350px}.landing-intro .hero-greeting{width:350px;height:120px}.landing-intro h1{font-size:82px}.hero-self{font-size:24px}.landing-info h3{font-size:43px}.landing-info h2{font-size:79px;line-height:76px}h2.landing-info-h2{font-size:90px;line-height:86px}}
+@media(max-width:1024px){.landing-intro .hero-greeting{width:250px;height:86px}.landing-intro h1{font-size:48px}.landing-info h3{font-size:26px}.landing-info h2{font-size:48px;line-height:48px}h2.landing-info-h2{font-size:58px;line-height:57px}}
+@media(max-width:700px){.landing-intro .hero-greeting{width:215px;height:75px}.landing-intro h1{font-size:45px}.hero-self{font-size:15px}.landing-intro{top:13%}.landing-info h3{font-size:25px}.landing-info h2{font-size:43px;line-height:44px}h2.landing-info-h2{font-size:52px;line-height:52px}.landing-info{bottom:32px}}
+@media(prefers-reduced-motion:reduce){.hero-pen-word.pen-playing,.hero-pen-word.pen-playing path{animation:none}.hero-pen-word path{stroke-dashoffset:0}}
+
+/* Greeting + introduction share a baseline; the name begins on its own line. */
+.landing-intro .hero-greeting{display:flex;align-items:flex-end;gap:12px;width:350px;height:105px;margin:0 0 12px}.hero-greeting .hero-pen-word{flex:0 0 280px;width:280px;height:105px}.hero-greeting .hero-self{flex-shrink:0;margin:0 0 11px;font-size:22px;line-height:1;letter-spacing:0;white-space:nowrap}.landing-intro h1{margin:0;text-align:left}
+@media(min-width:1025px){.landing-intro{left:calc(30% - 270px);width:350px}}
+@media(min-width:1600px){.landing-intro{left:calc(30% - 320px);width:420px}.landing-intro .hero-greeting{width:420px;height:120px}.hero-greeting .hero-pen-word{flex-basis:340px;width:340px;height:120px}.hero-greeting .hero-self{font-size:28px;margin-bottom:12px}}
+@media(max-width:1024px){.landing-intro .hero-greeting{width:290px;height:86px;gap:10px}.hero-greeting .hero-pen-word{flex-basis:230px;width:230px;height:86px}.hero-greeting .hero-self{font-size:19px;margin-bottom:9px}}
+@media(max-width:700px){.landing-intro .hero-greeting{width:255px;height:75px;gap:9px;margin-bottom:9px}.hero-greeting .hero-pen-word{flex-basis:205px;width:205px;height:75px}.hero-greeting .hero-self{font-size:18px;margin-bottom:8px}}
+/* Trim each word to its ink, then center the complete greeting/name lockup. */
+.landing-intro{--greeting-height:90px;--greeting-width:270px}.landing-intro .hero-greeting{justify-content:center;gap:12px;align-items:flex-end}.hero-greeting .hero-pen-word{flex:0 0 auto;width:min(calc(var(--word-ratio,3)*var(--greeting-height)),var(--greeting-width));height:auto;aspect-ratio:var(--word-ratio,3);max-height:105px}.hero-greeting .hero-self{margin:0 0 7px}.landing-intro h1{text-align:center;font-family:"Caveat","Segoe Print",cursive;font-size:76px;font-weight:600;line-height:1.08;letter-spacing:0;margin-top:4px}
+@media(min-width:1600px){.landing-intro{--greeting-height:110px;--greeting-width:330px}.hero-greeting .hero-pen-word{max-height:120px}.landing-intro h1{font-size:98px}}
+@media(max-width:1024px){.landing-intro{--greeting-height:78px;--greeting-width:220px}.landing-intro h1{font-size:68px}}
+@media(max-width:700px){.landing-intro{--greeting-height:74px;--greeting-width:205px}.landing-intro h1{font-size:64px}.hero-greeting .hero-self{margin-bottom:6px}.landing-intro .hero-greeting{gap:9px}}
+.landing-intro .hero-greeting{justify-content:center;margin-bottom:14px}.landing-intro h1{white-space:nowrap;font-weight:600;letter-spacing:.01em}
