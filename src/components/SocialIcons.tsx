@@ -51,17 +51,17 @@ const SocialIcons = () => {
     <div className="icons-section">
       <div className="social-icons" data-cursor="icons" id="social">
         <span>
-          <a href="https://www.linkedin.com" target="_blank">
+          <a href="https://www.linkedin.com/in/mine-sapra/" target="_blank" rel="noopener noreferrer" aria-label="Mine Sapra on LinkedIn">
             <FaLinkedinIn />
           </a>
         </span>
         <span>
-          <a href="https://x.com" target="_blank">
+          <a href="https://x.com/minesapra" target="_blank" rel="noopener noreferrer" aria-label="Mine Sapra on X">
             <FaXTwitter />
           </a>
         </span>
         <span>
-          <a href="https://www.instagram.com" target="_blank">
+          <a href="https://www.instagram.com/whominesapra/" target="_blank" rel="noopener noreferrer" aria-label="Mine Sapra on Instagram">
             <FaInstagram />
           </a>
         </span>
