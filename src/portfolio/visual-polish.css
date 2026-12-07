@@ -26,7 +26,7 @@
 .hero h1 {
   font-weight: 650;
   letter-spacing: -3.8px;
-  font-size: clamp(48px, 4.4vw, 68px);
+  font-size: clamp(48px, 5.2vw, 76px);
 }
 .hero h1 > span {
   background: linear-gradient(
@@ -55,7 +55,7 @@
   margin-top: 0;
 }
 .hero .companion-stage {
-  min-height: 590px;
+  min-height: 560px;
   padding-bottom: 105px;
 }
 .hero-showcase {
@@ -67,17 +67,17 @@
   box-shadow:
     0 32px 70px color-mix(in srgb, var(--accent) 14%, transparent),
     0 4px 12px #00000008;
-  transform: rotate(-2deg);
+  transform: rotate(-1deg);
 }
 .hero-showcase::before {
   content: "";
   position: absolute;
-  inset: 14px -12px -14px 12px;
+  inset: 10px -7px -10px 7px;
   z-index: -1;
   border: 1px solid var(--line);
   border-radius: 20px;
   background: var(--tint);
-  transform: rotate(4deg);
+  transform: rotate(2deg);
 }
 .showcase-heading {
   display: flex;
@@ -702,4 +702,260 @@
 }
 .showcase-ev img {
   object-fit: contain;
+}
+
+.deployment-preview {
+  min-height: 232px;
+  padding: 23px;
+  background: #111b2b;
+  color: #edf4ff;
+}
+.deployment-kicker {
+  color: #9badff;
+  font: 8px monospace;
+  letter-spacing: 0.1em;
+}
+.deployment-preview > strong {
+  display: block;
+  margin: 16px 0;
+  font-size: 35px;
+  letter-spacing: -1px;
+  font-weight: 550;
+}
+.deployment-preview > strong > span {
+  display: block;
+  font-size: 12px;
+  color: #a9b8d2;
+  margin-top: 7px;
+  letter-spacing: 0;
+}
+.deployment-preview dl {
+  display: flex;
+  gap: 20px;
+  margin: 0 0 14px;
+}
+.deployment-preview dt {
+  color: #a9b8d2;
+  font-size: 8px;
+  margin-bottom: 7px;
+}
+.deployment-preview dd {
+  margin: 0;
+  font: 10px monospace;
+}
+.deployment-foot {
+  display: block;
+  padding-top: 12px;
+  border-top: 1px solid #34415a;
+  font: 8px monospace;
+  color: #9badff;
+}
+
+/* Lead with voice engineering; retain the real data/product artifacts in tabs. */
+.hero-showcase {
+  min-height: 455px;
+}
+.hero-showcase .voice-preview {
+  border: 0;
+  background: transparent;
+  padding: 4px 22px 20px;
+}
+.hero-showcase .voice-preview-label,
+.hero-showcase .scenario-note {
+  display: none;
+}
+.hero-showcase .scenario-tabs {
+  margin: 0 0 22px;
+}
+.hero-showcase .example-turn {
+  font-size: 15px;
+  padding: 16px 18px;
+}
+.hero-showcase .example-turn.caller {
+  background: var(--tint);
+}
+.hero-showcase .decision-event {
+  margin: 20px 0;
+}
+.hero-showcase .demo-note {
+  margin: 20px 0 0;
+  font-size: 10px;
+}
+.hero-showcase .showcase-tabs button {
+  min-height: 40px;
+}
+.work-heading > p {
+  max-width: 310px;
+}
+.work-section .work-heading h2 {
+  font-size: clamp(40px, 4vw, 58px);
+  letter-spacing: -2.3px;
+}
+.work-section .studio-entry {
+  margin-top: 38px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  padding: 24px 0 0;
+  background: transparent;
+}
+@media (max-width: 600px) {
+  .hero-showcase {
+    min-height: 440px;
+  }
+  .hero-showcase .voice-preview {
+    padding: 4px 16px 18px;
+  }
+  .hero-showcase .showcase-tabs {
+    gap: 5px;
+  }
+  .hero-showcase .showcase-tabs button {
+    padding: 7px 11px;
+    min-height: 44px;
+  }
+  .hero-showcase .scenario-tabs button {
+    font-size: 10px;
+    min-height: 44px;
+  }
+  .hero-showcase .example-turn {
+    font-size: 13px;
+    padding: 13px 14px;
+  }
+  .hero-showcase .decision-event code {
+    font-size: 9px;
+  }
+  .hero-showcase .demo-note {
+    font-size: 8px;
+  }
+  .hero .companion-stage {
+    min-height: 570px;
+  }
+  .work-section .work-heading h2 {
+    font-size: 39px;
+    letter-spacing: -1.8px;
+  }
+}
+
+/* Hero evidence is exclusively voice/LLM/translation/Android work. */
+.hero .companion-stage {
+  min-height: 650px;
+}
+.voice-work-showcase {
+  min-height: 525px;
+}
+.voice-work-showcase .hero-proof {
+  margin: 0 15px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  animation: preview-arrive 0.4s ease both;
+}
+.voice-work-showcase .project-media {
+  border: 0;
+}
+.voice-work-showcase .media-chrome {
+  display: none;
+}
+.voice-work-showcase .media-image-button {
+  padding: 0;
+}
+.voice-work-showcase .media-image-button img {
+  height: 255px;
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: none;
+}
+.voice-work-showcase .media-caption {
+  font-size: 9px;
+  line-height: 1.5;
+  min-height: 40px;
+}
+.voice-work-showcase .hero-proof > .voice-preview {
+  padding: 14px 18px;
+}
+.voice-work-showcase .hero-proof-note {
+  padding: 20px 22px 22px;
+}
+.hero-proof-note > strong {
+  display: block;
+  font-size: 20px;
+  font-weight: 550;
+  line-height: 1.3;
+  letter-spacing: -0.5px;
+}
+.hero-proof-note > p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 10px 0 0;
+}
+.voice-work-showcase .deployment-preview {
+  min-height: 255px;
+}
+.voice-work-showcase .showcase-tabs {
+  gap: 6px;
+}
+.voice-work-showcase .showcase-tabs button {
+  padding: 8px 14px;
+}
+.motion-paused .hero-proof {
+  animation: none;
+}
+@media (max-width: 650px) {
+  .hero .companion-stage {
+    min-height: 630px;
+  }
+  .voice-work-showcase {
+    min-height: 495px;
+  }
+  .voice-work-showcase .showcase-tabs {
+    flex-wrap: wrap;
+    padding-inline: 12px;
+  }
+  .voice-work-showcase .showcase-tabs button {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+  .voice-work-showcase .hero-proof {
+    margin: 0 12px;
+  }
+  .voice-work-showcase .media-image-button img {
+    height: 190px;
+  }
+  .voice-work-showcase .hero-proof-note {
+    padding: 18px;
+  }
+  .hero-proof-note > strong {
+    font-size: 18px;
+  }
+  .hero-proof-note > p {
+    font-size: 11px;
+  }
+  .voice-work-showcase .deployment-preview {
+    min-height: 220px;
+    padding: 18px;
+  }
+  .deployment-preview dl {
+    gap: 13px;
+  }
+  .deployment-preview dd {
+    font-size: 9px;
+  }
+  .deck-card .deployment-preview {
+    min-height: 190px;
+    height: 190px;
+    padding: 16px;
+  }
+  .deck-card .deployment-preview > strong {
+    font-size: 28px;
+    margin: 10px 0;
+  }
+  .deck-card .deployment-preview > strong > span {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-proof {
+    animation: none !important;
+  }
 }

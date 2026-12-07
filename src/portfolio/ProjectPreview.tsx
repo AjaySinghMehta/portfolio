@@ -1,10 +1,21 @@
 import { useState } from "react";
 import { FiArrowRight, FiCode, FiLayers, FiMaximize2 } from "react-icons/fi";
+import VoiceDemo from "./VoiceDemo";
 
 export const previewImages: Record<
   string,
   { src: string; label: string; alt: string }
 > = {
+  translation: {
+    src: "/previews/connect-public.jpg",
+    label: "Public product page · Anuvadini Connect",
+    alt: "Anuvadini Connect's public website showing its multilingual video meeting product",
+  },
+  hyped: {
+    src: "/previews/hyped-public.jpg",
+    label: "Public product page · Hyped Samvadini",
+    alt: "Hyped Samvadini's public website with its Android messenger screens",
+  },
   stocks: {
     src: "/previews/stocks-history.png",
     label: "Chart from the project’s saved AAPL data",
@@ -98,6 +109,32 @@ export default function ProjectPreview({
             <FiMaximize2 /> View project
           </span>
         </button>
+      ) : id === "llm" ? (
+        <div className="deployment-preview">
+          <span className="deployment-kicker">
+            MODEL SERVING / DEPLOYMENT NOTES
+          </span>
+          <strong>
+            Qwen3<span>Hosted for real conversations.</span>
+          </strong>
+          <dl>
+            <div>
+              <dt>Inference</dt>
+              <dd>vLLM</dd>
+            </div>
+            <div>
+              <dt>Model config</dt>
+              <dd>14B · AWQ</dd>
+            </div>
+            <div>
+              <dt>Consumer</dt>
+              <dd>Live IVR runtime</dd>
+            </div>
+          </dl>
+          <span className="deployment-foot">
+            Self-hosted model → conversational workflow
+          </span>
+        </div>
       ) : id === "realtime" ? (
         <div className="source-preview">
           <div>
@@ -148,6 +185,9 @@ export default function ProjectPreview({
       )}
       <p className="media-caption">
         {shot?.label ||
+          (id === "llm"
+            ? "Deployment overview · based on IVR configuration"
+            : undefined) ||
           flow?.caption ||
           (id === "realtime"
             ? "From the local backend · line wrapping adjusted"
@@ -158,58 +198,62 @@ export default function ProjectPreview({
 }
 
 export function HeroShowcase() {
-  const [view, setView] = useState("stocks");
+  const [view, setView] = useState("translation");
+  const highlights = [
+    {
+      id: "translation",
+      label: "Connect",
+      title: "Different languages. One live conversation.",
+      note: "My work: realtime translation and participant-aware audio routing.",
+    },
+    {
+      id: "voice",
+      label: "Voice IVR",
+      title: "A voice interface, backed by a hosted LLM.",
+      note: "My work: streaming STT–LLM–TTS, barge-in, and workflow integration.",
+    },
+    {
+      id: "llm",
+      label: "Hosted LLM",
+      title: "The inference behind the IVR.",
+      note: "My work: model hosting and integration into the live IVR runtime.",
+    },
+    {
+      id: "hyped",
+      label: "Hyped",
+      title: "Calls that keep up with you.",
+      note: "My work: Android calling, floating PiP windows, and realtime translation.",
+    },
+  ];
+  const current = highlights.find((item) => item.id === view)!;
   return (
-    <div className="hero-showcase">
+    <div className="hero-showcase voice-work-showcase">
       <div className="showcase-heading">
         <span className="live-dot" />
-        <span>THE BUILD DESK</span>
-        <span>Ajay / selected artifacts</span>
+        <span>VOICE SYSTEMS / IN THE REAL WORLD</span>
       </div>
       <div
         className="showcase-tabs"
         role="group"
-        aria-label="Explore project previews"
+        aria-label="Explore voice projects"
       >
-        {[
-          ["stocks", "Data"],
-          ["ev", "Analysis"],
-          ["heyo", "Product"],
-        ].map(([id, label]) => (
+        {highlights.map((item) => (
           <button
-            key={id}
-            aria-pressed={view === id}
-            onClick={() => setView(id)}
+            key={item.id}
+            aria-pressed={view === item.id}
+            onClick={() => setView(item.id)}
           >
-            {label}
+            {item.label}
           </button>
         ))}
       </div>
-      <div className={`showcase-screen showcase-${view}`} key={view}>
-        <img
-          src={previewImages[view].src}
-          alt={previewImages[view].alt}
-          width="1280"
-          height="720"
-        />
-        <div>
-          <span>
-            {view === "stocks"
-              ? "01 / STOCK ANALYTICS"
-              : view === "ev"
-                ? "02 / EV ADOPTION"
-                : "03 / HEYO"}
-          </span>
-          <strong>
-            {view === "stocks"
-              ? "Give data a point of view."
-              : view === "ev"
-                ? "Find the pattern. Question the projection."
-                : "Build the foundations. Then the experience."}
-          </strong>
-        </div>
+      <div className="hero-proof" key={view}>
+        {view === "voice" ? <VoiceDemo /> : <ProjectPreview id={view} />}
       </div>
-      <p className="showcase-source">{previewImages[view].label}</p>
+      <div className="hero-proof-note">
+        <strong>{current.title}</strong>
+        <p>{current.note}</p>
+      </div>
     </div>
   );
 }

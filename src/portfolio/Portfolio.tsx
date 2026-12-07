@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { profile, projects, stages } from "./content";
+import { legacyProjects } from "./legacy-projects";
 import "./portfolio.css";
 import ThemePicker from "./ThemePicker";
 import Companion from "./Companion";
@@ -30,7 +31,9 @@ export default function Portfolio() {
       .forEach((section) => observer.observe(section));
     return () => observer.disconnect();
   }, []);
-  const [collection, setCollection] = useState(() => loadProjects(projects));
+  const [collection, setCollection] = useState(() =>
+    loadProjects(projects, legacyProjects),
+  );
   const [navigationToken, setNavigationToken] = useState(0);
   function saveProjects(next: Project[]) {
     try {
@@ -118,9 +121,9 @@ export default function Portfolio() {
             <div className="hero-copy">
               <p className="eyebrow">Hi, I’m Ajay.</p>
               <h1 id="hero-title">
-                Human conversations.
+                AI that listens.
                 <br />
-                <span>Engineered intelligence.</span>
+                <span>Systems that act.</span>
               </h1>
               <p className="hero-description">
                 I build AI systems that listen, reason, and respond. From

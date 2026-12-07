@@ -1,5 +1,7 @@
 # Project shelf revision
 
+**Historical revision — superseded.** The vertical shelf was rejected after visual review. See [the current visual review](visual-review/REPORT.md) for the replacement, screenshots, and verified checks.
+
 The project collection now uses a single horizontal shelf instead of a grid. Collapsed spines show project names; hover lifts and widens a spine slightly. Click, Enter, or Space pins one expanded project with its existing preview, a short description, and a full case-study button. Clicking the title again collapses it.
 
 ## Design reference

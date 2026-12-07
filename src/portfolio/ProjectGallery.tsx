@@ -30,7 +30,8 @@ import {
 import "./projects.css";
 import ProjectPreview from "./ProjectPreview";
 import { projects as starterProjects } from "./content";
-import "./project-shelf.css";
+import ProjectDeck from "./ProjectDeck";
+import VoiceDemo from "./VoiceDemo";
 
 const icons = [FiHeadphones, FiCpu, FiLayers, FiBarChart2];
 function ProjectIcon({ category }: { category: string }) {
@@ -158,71 +159,8 @@ function Card({
           </button>
         </div>
       </div>
-      {p.id === "voice" && !preview && <VoicePreview />}
+      {p.id === "voice" && !preview && <VoiceDemo />}
     </article>
-  );
-}
-
-function VoicePreview() {
-  const [scenario, setScenario] = useState(0);
-  const examples = [
-    {
-      caller: "I’m looking for an internship.",
-      response: "Which city would you like to work in?",
-      event: "intent: internship_search",
-      action: "Ask for the missing location",
-      note: "The model interprets the request. The workflow checks which information is still missing.",
-    },
-    {
-      caller: "Wait, I meant Delhi.",
-      response: "Got it — let’s use Delhi.",
-      event: "speech_started → cancel + clear",
-      action: "Stop the old response. Handle the new turn.",
-      note: "An interruption cancels generation and clears queued audio, so the caller can take the turn back.",
-    },
-  ];
-  const example = examples[scenario];
-  return (
-    <div className="voice-preview">
-      <div className="voice-preview-label">
-        <FiHeadphones />
-        <span>A CONVERSATION, UNPACKED</span>
-        <span className="demo-badge">Interactive example</span>
-      </div>
-      <div
-        className="scenario-tabs"
-        role="group"
-        aria-label="Explore a voice scenario"
-      >
-        <button aria-pressed={scenario === 0} onClick={() => setScenario(0)}>
-          Find an internship
-        </button>
-        <button aria-pressed={scenario === 1} onClick={() => setScenario(1)}>
-          Interrupt a reply
-        </button>
-      </div>
-      <div className="scenario-content" key={scenario} aria-live="polite">
-        <div className="example-turn caller">
-          <span>CALLER</span>
-          <p>{example.caller}</p>
-        </div>
-        <div className="decision-event">
-          <FiCpu />
-          <div>
-            <code>{example.event}</code>
-            <strong>{example.action}</strong>
-          </div>
-        </div>
-        <div className="example-turn assistant">
-          <span>ASSISTANT</span>
-          <p>{example.response}</p>
-        </div>
-        <p className="scenario-note">{example.note}</p>
-      </div>
-      <p className="demo-note">
-        Illustrative flow · no call, recording, or live model
-      </p>
-    </div>
   );
 }
 
@@ -761,8 +699,8 @@ function Editor({
       </form>
       <div className="studio-reset">
         <p>
-          Need the original collection back? Restore the eight researched
-          projects. You can undo this until you close the studio.
+          Need the original collection back? Restore the starter projects. You
+          can undo this until you close the studio.
         </p>
         <button
           className="studio-button"
@@ -781,138 +719,6 @@ function Editor({
         </button>
       </div>
     </Modal>
-  );
-}
-
-// Original implementation inspired by 21st.dev's Collapsing Cards Accordion.
-// Click pins the disclosure; hover never hides information or steals focus.
-function ProjectShelf({
-  projects,
-  onOpen,
-}: {
-  projects: Project[];
-  onOpen: (project: Project) => void;
-}) {
-  const [selected, setSelected] = useState<string | null>(null);
-  const shelf = useRef<HTMLDivElement>(null);
-  const scrollBehavior = (): ScrollBehavior =>
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-    shelf.current?.closest(".motion-paused")
-      ? "auto"
-      : "smooth";
-  useLayoutEffect(() => {
-    const container = shelf.current;
-    const card = container?.querySelector<HTMLElement>(".is-expanded");
-    if (container && card && scrollBehavior() === "auto")
-      container.scrollTo({ left: card.offsetLeft - 3, behavior: "auto" });
-  }, [selected]);
-  return (
-    <div className="project-shelf-wrap">
-      <div className="shelf-caption">
-        <span>
-          THE BUILD ARCHIVE <span aria-hidden="true">/</span> SELECT A SPINE
-        </span>
-        <div className="shelf-controls">
-          <button
-            aria-label="Scroll projects left"
-            onClick={() =>
-              shelf.current?.scrollBy({
-                left: -360,
-                behavior: scrollBehavior(),
-              })
-            }
-          >
-            <FiArrowRight style={{ transform: "rotate(180deg)" }} />
-          </button>
-          <button
-            aria-label="Scroll projects right"
-            onClick={() =>
-              shelf.current?.scrollBy({ left: 360, behavior: scrollBehavior() })
-            }
-          >
-            <FiArrowRight />
-          </button>
-        </div>
-      </div>
-      <div
-        className="project-shelf"
-        ref={shelf}
-        role="region"
-        aria-label="Project shelf"
-        tabIndex={0}
-      >
-        {projects.map((p, index) => {
-          const expanded = selected === p.id;
-          return (
-            <article
-              key={p.id}
-              id={`project-${p.id}`}
-              className={`shelf-project ${expanded ? "is-expanded" : ""}`}
-              onTransitionEnd={(event) => {
-                if (
-                  expanded &&
-                  event.target === event.currentTarget &&
-                  event.propertyName === "flex-basis"
-                ) {
-                  const container = shelf.current;
-                  if (container)
-                    container.scrollTo({
-                      left: event.currentTarget.offsetLeft - 3,
-                      behavior: scrollBehavior(),
-                    });
-                }
-              }}
-            >
-              <button
-                className="shelf-spine"
-                aria-expanded={expanded}
-                aria-controls={`shelf-detail-${p.id}`}
-                aria-label={`${expanded ? "Collapse" : "Reveal"} ${p.name}`}
-                onClick={() => setSelected(expanded ? null : p.id)}
-              >
-                <span className="shelf-number">
-                  {String(index + 1).padStart(2, "0")}
-                  <ProjectIcon category={p.category} />
-                </span>
-                <h3>{p.name}</h3>
-                <span className="shelf-open-icon" aria-hidden="true">
-                  {expanded ? <FiX /> : <FiArrowUpRight />}
-                </span>
-              </button>
-              <div
-                id={`shelf-detail-${p.id}`}
-                className="shelf-detail"
-                hidden={!expanded}
-              >
-                {expanded && (
-                  <>
-                    <ProjectPreview id={p.id} onOpen={() => onOpen(p)} />
-                    <div className="shelf-summary">
-                      <p className="shelf-category">
-                        {p.category} · {p.status}
-                      </p>
-                      <p className="shelf-description">{p.description}</p>
-                      <button
-                        className="case-link"
-                        onClick={() => onOpen(p)}
-                        aria-label={`Explore ${p.name}`}
-                      >
-                        <span>Full case study</span>
-                        <FiArrowUpRight />
-                      </button>
-                    </div>
-                  </>
-                )}
-              </div>
-            </article>
-          );
-        })}
-      </div>
-      <p className="shelf-hint">
-        A shelf of things I've built. Tap a name to take a closer look.{" "}
-        <span>Scroll to browse →</span>
-      </p>
-    </div>
   );
 }
 
@@ -936,13 +742,14 @@ export default function ProjectGallery({
     setQuery("");
   }, [navigationToken]);
   const editorialOrder = [
-    "voice",
-    "stocks",
     "translation",
-    "ev",
-    "realtime",
+    "voice",
+    "llm",
     "hyped",
+    "realtime",
     "retrieval",
+    "stocks",
+    "ev",
     "heyo",
   ];
   const ordered = [...projects].sort((a, b) => {
@@ -969,9 +776,9 @@ export default function ProjectGallery({
         <div>
           <p className="eyebrow">THE PROJECT COLLECTION</p>
           <h2 id="work-title">
-            Ideas are interesting.
+            Selected work.
             <br />
-            <span>What ships matters.</span>
+            <span>Built with intent.</span>
           </h2>
         </div>
         <p>
@@ -1015,10 +822,10 @@ export default function ProjectGallery({
           {shown.length} {shown.length === 1 ? "project" : "projects"}
           {query ? ` matching “${query}”` : " to explore"}
         </p>
-        <span>Names first. The story is one click away.</span>
+        <span>Small details. Real engineering.</span>
       </div>
       {!!shown.length && (
-        <ProjectShelf
+        <ProjectDeck
           key={`${category}:${query}:${navigationToken}`}
           projects={shown}
           onOpen={setActive}

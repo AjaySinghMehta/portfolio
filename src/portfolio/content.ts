@@ -19,21 +19,41 @@ export const projects: Project[] = [
     challenge:
       "Turn a natural phone conversation into reliable, structured workflows without losing context when a caller pauses or interrupts.",
     contribution:
-      "Built the asynchronous STT–LLM–TTS runtime, conversation state, streamed responses, barge-in, and API/database integrations. Separated conversational response generation from structured intent and field extraction.",
+      "Built the asynchronous STT–LLM–TTS runtime, conversation state, streamed responses, barge-in, and API/database integrations. Hosted the LLM used by the IVR and integrated its inference into the conversational workflow.",
     tradeoff:
       "LLMs interpret intent; deterministic flows validate fields and control registration steps. Uncertain routes ask for clarification before advancing.",
     outcome:
       "Backend runtime supporting live caller workflows in the AICTE internship ecosystem. This case study focuses on my voice orchestration and integration work.",
   },
   {
+    id: "llm",
+    name: "Hosted LLM · IVR inference",
+    title: "The model behind the conversation.",
+    category: "Agent systems",
+    status: "Professional work",
+    role: "Model hosting & IVR integration",
+    description:
+      "Self-hosted LLM inference serving the live IVR workflow, connecting model deployment to real conversational systems.",
+    tags: ["vLLM", "Qwen3", "Azure GPU", "Docker"],
+    challenge:
+      "Make a hosted language model available to the IVR runtime while keeping model serving separate from call orchestration.",
+    contribution:
+      "Hosted the LLM used by the IVR and connected the inference service to its conversational runtime. The inspected IVR configuration includes vLLM and Qwen3-14B-AWQ.",
+    tradeoff:
+      "Self-hosting provides deployment control while adding responsibility for GPU capacity, model configuration, and service availability. No latency or throughput benchmark is claimed here.",
+    outcome:
+      "The hosted model is used by the live IVR system. This case study covers hosting and integration, not training a foundation model from scratch.",
+  },
+  {
     id: "translation",
     role: "Participant-aware audio routing",
     title: "Different languages. One conversation.",
-    name: "Real-time calling & translation",
+    name: "Anuvadini Connect · translation",
     category: "Voice AI",
-    status: "In progress",
+    status: "Professional work",
     description:
-      "A participant-aware speech translation pipeline built directly on LiveKit’s RTC SDK.",
+      "Live speech translation in Anuvadini Connect, routing translated audio between participants while they speak different languages.",
+    demoUrl: "https://anuvadinimeet.aicte-india.org/",
     tags: ["LiveKit", "WebRTC", "Azure TTS", "asyncio"],
     challenge:
       "Route translated speech to the right listener while keeping participant audio isolated and managing delayed speech segments.",
@@ -42,7 +62,7 @@ export const projects: Project[] = [
     tradeoff:
       "The low-level RTC SDK gives explicit control over routing and session lifecycle, with more orchestration to own. Stale segments are dropped rather than played late.",
     outcome:
-      "Implementation in progress, with stage-level timing for recognition, translation, synthesis, and first audio. The focus is participant-aware routing and observable translation behavior.",
+      "Live in Anuvadini Connect. My contribution is the realtime translation and audio-routing work within the product, not ownership of the entire meeting platform.",
   },
   {
     id: "retrieval",
@@ -84,22 +104,23 @@ export const projects: Project[] = [
   },
   {
     id: "hyped",
-    name: "Hyped · Android calling",
+    name: "Hyped · calling, PiP & translation",
     title: "Keep the call going.",
     category: "Product engineering",
     status: "Professional work",
-    role: "Android calling contributor",
+    role: "Android calling & translation contributor",
     description:
-      "Picture-in-Picture and incoming-call lifecycle improvements within an existing WebRTC messaging application.",
-    tags: ["Android", "WebRTC", "FCM", "Picture-in-Picture"],
+      "Android calling, floating Picture-in-Picture call windows, and realtime translation within the live Hyped messenger.",
+    demoUrl: "https://hyped.aicte-india.org/",
+    tags: ["Android", "WebRTC", "Picture-in-Picture", "Realtime translation"],
     challenge:
       "A call must remain understandable and reachable as a user moves between the app, background, and other screens.",
     contribution:
-      "Implemented Picture-in-Picture calling and contributed to FCM incoming-call handling and app lifecycle call-state behavior in the existing Hyped application.",
+      "Implemented Android calling improvements and floating Picture-in-Picture call windows, contributed to FCM incoming-call and lifecycle handling, and worked on realtime translation in Hyped. The PiP behavior is comparable to familiar floating call windows; this is work on Hyped, not on WhatsApp.",
     tradeoff:
       "Call UI and lifecycle state need to stay aligned across foreground, background, and incoming notification paths.",
     outcome:
-      "Contribution to an existing deployed app. This case study covers the calling improvements, not ownership of the complete messaging product.",
+      "Calling, PiP, and realtime translation work in the live Hyped application. This is a contribution to an existing product, not ownership of the complete messenger.",
   },
   {
     id: "stocks",

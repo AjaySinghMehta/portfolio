@@ -106,15 +106,51 @@ export function parseProjects(raw: string): Project[] {
   });
 }
 export function serializeProjects(projects: Project[]) {
-  return JSON.stringify({ version: 1, projects }, null, 2);
+  return JSON.stringify({ version: 1, contentRevision: 2, projects }, null, 2);
 }
-export function loadProjects(defaults: Project[]): {
+export function loadProjects(
+  defaults: Project[],
+  previousDefaults: Project[] = [],
+): {
   projects: Project[];
   warning: string;
 } {
   try {
     const raw = localStorage.getItem(PROJECT_STORAGE_KEY);
-    return { projects: raw ? parseProjects(raw) : defaults, warning: "" };
+    if (!raw) return { projects: defaults, warning: "" };
+    let saved = parseProjects(raw);
+    if (JSON.parse(raw).contentRevision !== 2 && previousDefaults.length) {
+      // Update only unchanged starter fields. Preserve edited fields, custom
+      // projects, intentional removals, and unreadable storage.
+      const completeStarterSet = previousDefaults.every((old) =>
+        saved.some((p) => p.id === old.id),
+      );
+      saved = saved.map((p) => {
+        const old = previousDefaults.find((item) => item.id === p.id);
+        const current = defaults.find((item) => item.id === p.id);
+        if (!old || !current) return p;
+        return Object.fromEntries(
+          Object.keys(p).map((field) => {
+            const key = field as keyof Project;
+            return [
+              key,
+              JSON.stringify(p[key]) === JSON.stringify(old[key] ?? "")
+                ? (current[key] ?? "")
+                : p[key],
+            ];
+          }),
+        ) as Project;
+      });
+      if (completeStarterSet)
+        saved.push(
+          ...defaults.filter(
+            (p) =>
+              !previousDefaults.some((old) => old.id === p.id) &&
+              !saved.some((item) => item.id === p.id),
+          ),
+        );
+    }
+    return { projects: saved, warning: "" };
   } catch {
     return {
       projects: defaults,

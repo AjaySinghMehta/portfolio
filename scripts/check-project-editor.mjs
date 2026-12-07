@@ -16,7 +16,7 @@ const load = async (path) => {
 const { parseProjects, serializeProjects, safeProjectUrl, loadProjects } =
   await load("../src/portfolio/project-model.ts");
 const { projects } = await load("../src/portfolio/content.ts");
-assert.equal(parseProjects(serializeProjects(projects)).length, 8);
+assert.equal(parseProjects(serializeProjects(projects)).length, 9);
 const custom = {
   ...projects[0],
   id: "new-project",
@@ -89,3 +89,17 @@ assert.equal(loadProjects(projects).projects, projects);
 console.log(
   "PASS: project import boundaries, URL safety, schema validation, persistence recovery, and empty collections",
 );
+
+const { legacyProjects } = await load("../src/portfolio/legacy-projects.ts");
+const editedLegacy = legacyProjects.map(p => p.id === "translation" ? {...p, role:"My custom role"} : p);
+globalThis.localStorage = {getItem:()=>JSON.stringify({version:1,projects:[...editedLegacy,custom]})};
+const upgraded=loadProjects(projects,legacyProjects).projects;
+assert.equal(upgraded.find(p=>p.id==="translation").status,"Professional work");
+assert.equal(upgraded.find(p=>p.id==="translation").role,"My custom role");
+assert.ok(upgraded.some(p=>p.id==="llm"));
+assert.ok(upgraded.some(p=>p.id===custom.id));
+globalThis.localStorage={getItem:()=>serializeProjects(upgraded.filter(p=>p.id!=="llm"))};
+assert.ok(!loadProjects(projects,legacyProjects).projects.some(p=>p.id==="llm"),"Do not resurrect a deliberately removed project");
+globalThis.localStorage={getItem:()=>JSON.stringify({version:1,projects:[]})};
+assert.equal(loadProjects(projects,legacyProjects).projects.length,0);
+console.log("PASS: starter content upgrade preserves edited fields, custom projects, removals, and empty collections");

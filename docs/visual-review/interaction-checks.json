@@ -1,0 +1,8 @@
+[
+  "Pip docks automatically on scroll without opening chat",
+  "Pip click opens chat; close and return home restores mascot",
+  "Keyboard preview and selection; Pause motion disables animations",
+  "Frontend project creation appears in new index and persists after reload (isolated test browser only)",
+  "System reduced motion disables preview animation",
+  "Active entry does not load Three.js, GSAP, or Framer Motion"
+]

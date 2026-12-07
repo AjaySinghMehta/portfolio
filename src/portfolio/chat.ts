@@ -66,19 +66,21 @@ export async function getPortfolioReply(
       question.includes(p.name.toLowerCase()) ||
       (p.id.length > 2 && question.split(/\W+/).includes(p.id)),
   );
-  const topic = /\b(rag|retriev\w*|knowledge|agentic)\b/.test(question)
-    ? "retrieval"
-    : /\b(translat\w*|livekit|languages)\b/.test(question)
-      ? "translation"
-      : /\b(stock\w*|analytics|market)\b/.test(question)
-        ? "stocks"
-        : /\b(android|hyped|picture-in-picture)\b/.test(question)
-          ? "hyped"
-          : /\b(realtime|speech-to-speech)\b/.test(question)
-            ? "realtime"
-            : /\b(voice|ivr|speech|barge|anuvadini)\b/.test(question)
-              ? "voice"
-              : "";
+  const topic = /\b(vllm|qwen\w*|hosted|hosting|inference)\b/.test(question)
+    ? "llm"
+    : /\b(rag|retriev\w*|knowledge|agentic)\b/.test(question)
+      ? "retrieval"
+      : /\b(translat\w*|livekit|languages)\b/.test(question)
+        ? "translation"
+        : /\b(stock\w*|analytics|market)\b/.test(question)
+          ? "stocks"
+          : /\b(android|hyped|picture-in-picture)\b/.test(question)
+            ? "hyped"
+            : /\b(realtime|speech-to-speech)\b/.test(question)
+              ? "realtime"
+              : /\b(voice|ivr|speech|barge|anuvadini)\b/.test(question)
+                ? "voice"
+                : "";
   const selected = named || catalog.find((p) => p.id === topic);
   if (selected)
     return {
@@ -109,7 +111,7 @@ export async function getPortfolioReply(
     };
   if (/\b(who|about|build\w*|profile|does|projects|yourself)\b/.test(question))
     return {
-      text: "Ajay Singh Mehta is an AI engineer based in Delhi. He builds conversational AI and multilingual voice systems: streaming speech pipelines, agent workflows, real-time translation, and the Python infrastructure behind them. His current focus is Anuvadini AI; translation and the RAG knowledge layer are in progress.",
+      text: "Ajay Singh Mehta is an AI engineer based in Delhi. His work includes live IVR with a self-hosted LLM, realtime translation in Anuvadini Connect, and Android calling, PiP, and translation in Hyped. The RAG knowledge layer remains in progress.",
       sources: [...about, { label: "Selected projects", href: "#work" }],
     };
   return {

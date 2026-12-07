@@ -1,0 +1,27 @@
+{
+  "checks": [
+    "Hero voice interruption scenario",
+    "Hover switches project preview",
+    "Click pins preview after pointer leaves",
+    "Case study opens; Escape returns focus",
+    "Search empty state and reset",
+    "Category filtering",
+    "Studio desktop layout",
+    "Porcelain desktop layout",
+    "Paper desktop layout",
+    "Midnight desktop layout",
+    "Carbon desktop layout",
+    "Forest desktop layout",
+    "390px hero",
+    "390px expanded project",
+    "390px case study",
+    "320px hero",
+    "320px expanded project",
+    "320px case study",
+    "768px hero",
+    "768px expanded project",
+    "768px case study",
+    "No browser runtime errors"
+  ],
+  "errors": []
+}

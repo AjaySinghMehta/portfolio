@@ -7,3 +7,9 @@ Stock history: chart rendered from the final 252 dated closing-price records in 
 Heyo: screenshot of the project's existing apps/web/app/page.tsx, rendered locally with the project's Tailwind configuration and source styles. Utility CSS compiled using Tailwind 3 to match the source's existing @tailwind directives. No product UI or feature completion was invented; the screenshot is its foundation screen.
 
 Other cards: explicitly labeled architecture/contribution diagrams or a short excerpt from the inspected call_session.py. These are not product screenshots.
+
+Anuvadini Connect: unmodified public homepage capture of https://anuvadinimeet.aicte-india.org/, captured December 7, 2026 in Chrome at 1280 x 800. JPEG quality 82, 153,211 bytes. This is a public product-page preview, not an authenticated meeting or evidence that Ajay built the entire platform or marketing website.
+
+Hyped: unmodified public homepage capture of https://hyped.aicte-india.org/, captured December 7, 2026 in Chrome at 1280 x 800 after the page finished loading. JPEG quality 82, 180,023 bytes. This is a public product-page preview, not an authenticated call or evidence that Ajay built the entire messenger or marketing website.
+
+Hosted LLM: original, labeled deployment overview based on inspected IVR configuration (vLLM and Qwen3-14B-AWQ) and Ajay's confirmation of live IVR usage. It is not a production dashboard or a benchmark.

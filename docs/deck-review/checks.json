@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "Hero exclusively features Connect, voice IVR, hosted LLM, and Hyped; voice scenario works",
+    "Overlapping preview cards lift above their neighbors on hover",
+    "Card opens case study and closes with Escape",
+    "Deck next arrow scrolls cards",
+    "Studio desktop no page overflow",
+    "Porcelain desktop no page overflow",
+    "Paper desktop no page overflow",
+    "Midnight desktop no page overflow",
+    "Carbon desktop no page overflow",
+    "Forest desktop no page overflow",
+    "390px hero no overflow",
+    "390px deck no page overflow",
+    "390px modal no overflow",
+    "320px hero no overflow",
+    "320px deck no page overflow",
+    "320px modal no overflow",
+    "768px hero no overflow",
+    "768px deck no page overflow",
+    "768px modal no overflow"
+  ],
+  "errors": []
+}

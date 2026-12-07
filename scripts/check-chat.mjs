@@ -31,7 +31,7 @@ const ask = (text) => getPortfolioReply([{ id: 1, role: "user", text }]);
 assert.match((await ask("Where is Ajay based?")).text, /Delhi/);
 assert.match((await ask("What did he do on voice AI?")).text, /STT–LLM–TTS/);
 assert.match((await ask("Tell me about RAG")).text, /In progress/);
-assert.match((await ask("LiveKit translation")).text, /In progress/);
+assert.match((await ask("LiveKit translation")).text, /Professional work/);
 assert.match((await ask("GitHub")).sources[0].href, /AjaySinghMehta/);
 assert.equal((await ask("Leave Ajay a message")).action, "contact");
 assert.match((await ask("Leave Ajay a message")).text, /doesn't send/);
@@ -45,11 +45,32 @@ assert.match(
 );
 assert.match((await ask("Where did he work?")).text, /Anuvadini/);
 assert.match((await ask("Stock analytics workspace")).text, /CSV fallbacks/);
-const customCatalog = [{ id: "custom-project", name: "Orbit helper", contribution: "A locally added contribution.", tradeoff: "A documented decision.", status: "Prototype" }];
-const customReply = await getPortfolioReply([{ id: 1, role: "user", text: "Tell me about Orbit helper" }], undefined, customCatalog);
+const customCatalog = [
+  {
+    id: "custom-project",
+    name: "Orbit helper",
+    contribution: "A locally added contribution.",
+    tradeoff: "A documented decision.",
+    status: "Prototype",
+  },
+];
+const customReply = await getPortfolioReply(
+  [{ id: 1, role: "user", text: "Tell me about Orbit helper" }],
+  undefined,
+  customCatalog,
+);
 assert.match(customReply.text, /locally added contribution/);
 assert.equal(customReply.sources[0].href, "#project-custom-project");
-assert.ok(!(await getPortfolioReply([{ id: 1, role: "user", text: "voice" }], undefined, [])).sources, "Removed catalog entries must not produce stale project links");
+assert.ok(
+  !(
+    await getPortfolioReply(
+      [{ id: 1, role: "user", text: "voice" }],
+      undefined,
+      [],
+    )
+  ).sources,
+  "Removed catalog entries must not produce stale project links",
+);
 const draft = new URL(
   createContactDraft("Test & Name", "test@example.com", "Hello? A&B\nNew line"),
 );
@@ -65,3 +86,5 @@ await assert.rejects(getPortfolioReply([], controller.signal));
 console.log(
   "PASS: grounded profile topics, project status, contact draft boundary, unknown questions, and cancellation",
 );
+
+assert.match((await ask("Hosted LLM")).text, /Qwen3/);

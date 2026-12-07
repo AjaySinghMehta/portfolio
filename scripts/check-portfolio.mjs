@@ -18,11 +18,11 @@ assert.equal(
   "Project IDs must be unique",
 );
 assert.equal(projects.filter((p) => p.category === "Voice AI").length, 3);
-assert.equal(projects.filter((p) => p.category === "Agent systems").length, 1);
+assert.equal(projects.filter((p) => p.category === "Agent systems").length, 2);
 assert.equal(stages.length, 4);
 assert.ok(
   projects
-    .filter((p) => ["translation", "retrieval"].includes(p.id))
+    .filter((p) => ["retrieval"].includes(p.id))
     .every((p) => p.status === "In progress"),
 );
 for (const p of projects)
@@ -60,3 +60,9 @@ for (const match of html.matchAll(/(?:src|href)="(\/[^"#]+)"/g))
 console.log(
   "PASS: project content, categories, statuses, profile URLs, built assets, resume, and legacy-asset exclusion",
 );
+
+assert.equal(
+  projects.find((p) => p.id === "translation").status,
+  "Professional work",
+);
+assert.ok(projects.find((p) => p.id === "llm").contribution.includes("Hosted"));

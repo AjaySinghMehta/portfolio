@@ -20,7 +20,7 @@ The active hero now features Pip, a cursor-aware SVG companion that moves into a
 
 Open **Work → Open project studio**. Add a project or select an existing one, enter the case study and optional HTTPS repository/demo links, then save. The preview updates as you type. On mobile, use **Preview your card** when needed. Removal and collection replacement support undo until the studio closes.
 
-Changes persist in localStorage on this browser/origin only. **Export all** downloads a versioned JSON backup; **Import** accepts that file or pasted JSON and previews the replacement before applying it. **Restore starter collection** restores the eight researched projects, with undo. This is a local editing workspace, not authenticated administration or a shared CMS. Save before closing the studio; unfinished form drafts are not persisted.
+Changes persist in localStorage on this browser/origin only. **Export all** downloads a versioned JSON backup; **Import** accepts that file or pasted JSON and previews the replacement before applying it. **Restore starter collection** restores the nine starter projects, with undo. This is a local editing workspace, not authenticated administration or a shared CMS. Save before closing the studio; unfinished form drafts are not persisted.
 
 The baseline export is `docs/project-collection.json`. To make edited content the baseline for every visitor, curate the export into `src/portfolio/content.ts` and rebuild, or connect an authenticated backend later. Browser changes alone do not modify repository files or a deployment.
 
@@ -129,3 +129,7 @@ See the LICENSE file for full details
 The hero preview desk and project media are implemented in `src/portfolio/ProjectPreview.tsx` and `visual-polish.css`. Genuine image assets and their provenance are in `portfolio-public/previews`. EV preview controls switch between original notebook outputs. Backend diagrams and code excerpts are explicitly labeled.
 
 Pip follows the reader: leaving the hero docks it quietly; clicking opens chat; returning to the hero brings it back when chat is closed. Motion settings still apply. The scroll listener is passive and coalesced with requestAnimationFrame, with separate docking/chat states and no automatic focus change.
+
+## Latest visual review
+
+The collection now uses overlapping preview cards that lift on hover and open case studies on click. Phones use a swipeable deck with a visible next-card edge. The hero leads with Anuvadini Connect, voice IVR, the hosted LLM, and Hyped Android calling/PiP/translation. See [the current design report and verification](docs/deck-review/REPORT.md), [desktop capture](docs/deck-review/deck-viewport.png), and [mobile capture](docs/deck-review/mobile-viewport.png). Earlier visual-review documents describe superseded iterations.
