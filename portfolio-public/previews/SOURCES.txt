@@ -1,0 +1,9 @@
+Preview provenance — December 7, 2026
+
+EV adoption and geography: unmodified PNG outputs extracted from cells 11 and 19 of EV_market_analysis_prediction.ipynb in Ajay's EV Market Size Analysis project. Registration counts describe the saved notebook dataset, not current market totals.
+
+Stock history: chart rendered from the final 252 dated closing-price records in the project's saved data/AAPL.csv. This is a new presentation of genuine project data, not a screenshot of Streamlit, a live quote, or a performance claim.
+
+Heyo: screenshot of the project's existing apps/web/app/page.tsx, rendered locally with the project's Tailwind configuration and source styles. Utility CSS compiled using Tailwind 3 to match the source's existing @tailwind directives. No product UI or feature completion was invented; the screenshot is its foundation screen.
+
+Other cards: explicitly labeled architecture/contribution diagrams or a short excerpt from the inspected call_session.py. These are not product screenshots.

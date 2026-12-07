@@ -1,3 +1,37 @@
+# Ajay Singh Mehta — AI Engineer Portfolio
+
+The active application is an original React/TypeScript portfolio focused on conversational AI, agent workflows, and real-time voice infrastructure.
+
+Run `npm ci` then `npm run dev`. Build with `npm run build`, and verify the output with `node scripts/check-portfolio.mjs`.
+
+Content is in `src/portfolio/content.ts`; layout and styles are in `src/portfolio/Portfolio.tsx` and `src/portfolio/portfolio.css`. The entry point is `src/portfolio/main.tsx`. Vite serves only `portfolio-public` as public assets, excluding the previous site's models, research, and resume. The earlier application source below remains retained for reference and is not imported by the active application.
+
+See [PORTFOLIO_PLAN.md](PORTFOLIO_PLAN.md) for the plan, adversarial review, evidence, and 21st.dev pattern selection. The new UI uses original implementations inspired by those patterns; it does not bundle account-gated component source. Google Fonts provides DM Sans and Manrope with system-font fallbacks.
+
+The original resume DOCX is downloadable. Contact opens the visitor's email client. The architecture walkthrough is an illustrative simulation, with no live AI service or microphone collection.
+
+Public identity: Ajay Singh Mehta. GitHub is https://github.com/AjaySinghMehta, as confirmed by the user. The site remains local; do not push or publish until requested. The retained repository remote and GitHub workflow belong to the earlier Minesapra portfolio and are not deployment destinations for this site. LinkedIn follows the supplied resume.
+
+Appearance: choose Studio, Porcelain, or Paper (light), or Midnight, Carbon, or Forest (dark) from the header. Studio is the default. The selection is remembered in local browser storage when available.
+
+The active hero now features Pip, a cursor-aware SVG companion that moves into a chat launcher. `src/portfolio/Companion.tsx` owns the interaction; `chat.ts` provides deterministic local profile answers and the future backend integration point. The contact composer opens an email draft for the visitor to review and send. No LLM, RAG service, or email backend is connected. See [CHAT_BACKEND_HANDOFF.md](CHAT_BACKEND_HANDOFF.md) for the contract, behavior prompt, and implementation path. Run `node scripts/check-chat.mjs` for the chat boundary checks.
+
+## Project studio
+
+Open **Work → Open project studio**. Add a project or select an existing one, enter the case study and optional HTTPS repository/demo links, then save. The preview updates as you type. On mobile, use **Preview your card** when needed. Removal and collection replacement support undo until the studio closes.
+
+Changes persist in localStorage on this browser/origin only. **Export all** downloads a versioned JSON backup; **Import** accepts that file or pasted JSON and previews the replacement before applying it. **Restore starter collection** restores the eight researched projects, with undo. This is a local editing workspace, not authenticated administration or a shared CMS. Save before closing the studio; unfinished form drafts are not persisted.
+
+The baseline export is `docs/project-collection.json`. To make edited content the baseline for every visitor, curate the export into `src/portfolio/content.ts` and rebuild, or connect an authenticated backend later. Browser changes alone do not modify repository files or a deployment.
+
+See [UX_DESIGN_REPORT.md](UX_DESIGN_REPORT.md) for the audit, design decisions, source inventory, maintenance guide, and suggested GitHub publishing scope. See [docs/ux/report.html](docs/ux/report.html) for the visual walkthrough.
+
+Verification: `npm run build`, `node scripts/check-portfolio.mjs`, `node scripts/check-themes.mjs`, `node scripts/check-chat.mjs`, and `node scripts/check-project-editor.mjs`.
+
+## Retained previous project documentation
+
+The following text documents the earlier application, not the active portfolio.
+
 # Mine Sapra — Portfolio
 
 Personal portfolio featuring an interactive 3D character and Mac-style workspace,
@@ -88,3 +122,10 @@ This project is licensed under the Personal Portfolio License (PPL) v1.0.
 
 See the LICENSE file for full details
 
+
+
+## Visual preview revision
+
+The hero preview desk and project media are implemented in `src/portfolio/ProjectPreview.tsx` and `visual-polish.css`. Genuine image assets and their provenance are in `portfolio-public/previews`. EV preview controls switch between original notebook outputs. Backend diagrams and code excerpts are explicitly labeled.
+
+Pip follows the reader: leaving the hero docks it quietly; clicking opens chat; returning to the hero brings it back when chat is closed. Motion settings still apply. The scroll listener is passive and coalesced with requestAnimationFrame, with separate docking/chat states and no automatic focus change.

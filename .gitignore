@@ -42,3 +42,7 @@ backup/
 *.tsbuildinfo
 .env.*
 !.env.example
+
+# Local project-preview rendering tools; not part of the site
+/.preview-tools/
+/docs/project-preview/

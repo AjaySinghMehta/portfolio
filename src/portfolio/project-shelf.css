@@ -1,0 +1,308 @@
+.project-shelf-wrap {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.shelf-caption,
+.shelf-controls,
+.shelf-number,
+.shelf-hint {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.shelf-caption {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  gap: 16px;
+}
+.shelf-caption > span > span {
+  margin: 0 10px;
+  color: var(--accent);
+}
+.shelf-controls {
+  gap: 6px;
+}
+.shelf-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--text);
+}
+.project-shelf {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 18px 3px 22px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) transparent;
+  overscroll-behavior-x: contain;
+}
+.shelf-project {
+  position: relative;
+  flex: 1 0 84px;
+  min-width: 0;
+  height: 478px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(150deg, var(--panel) 35%, var(--tint));
+  box-shadow: inset 5px 0 0 color-mix(in srgb, var(--accent) 9%, transparent);
+  transition:
+    flex-basis 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    flex-grow 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 280ms ease,
+    border-color 280ms ease;
+  scroll-margin: 100px 16px;
+}
+.shelf-project:nth-child(3n + 2) {
+  background: linear-gradient(25deg, var(--panel) 10%, var(--tint));
+}
+.shelf-project:nth-child(3n) {
+  background: var(--panel);
+}
+.shelf-project.is-expanded {
+  flex: 0 0 min(420px, calc(100vw - 64px));
+  border-color: var(--accent);
+  background: var(--panel);
+}
+.shelf-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 23px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  text-align: left;
+}
+.shelf-number {
+  width: 100%;
+  gap: 10px;
+  font: 11px monospace;
+  color: var(--muted);
+}
+.shelf-number svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+}
+.shelf-spine h3 {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  margin: 14px 0;
+  max-height: 338px;
+  overflow: hidden;
+  font-size: clamp(18px, 1.8vw, 24px);
+  font-weight: 550;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.shelf-open-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--accent);
+}
+.is-expanded .shelf-spine {
+  height: 101px;
+  padding: 16px 22px;
+  align-items: flex-start;
+  position: relative;
+}
+.is-expanded .shelf-number {
+  padding-right: 38px;
+}
+.is-expanded .shelf-spine h3 {
+  writing-mode: horizontal-tb;
+  transform: none;
+  margin: 8px 36px 0 0;
+  font-size: 22px;
+  max-height: 53px;
+  overflow-wrap: anywhere;
+}
+.is-expanded .shelf-open-icon {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+}
+.shelf-detail {
+  animation: shelf-reveal 400ms ease both;
+}
+.shelf-detail[hidden] {
+  display: none;
+}
+.shelf-detail .project-media {
+  margin: 0;
+  border-radius: 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.shelf-detail .media-chrome {
+  height: 26px;
+  padding: 5px 14px;
+  font-size: 8px;
+}
+.shelf-detail .media-image-button img {
+  height: 155px;
+}
+.shelf-detail .media-caption,
+.shelf-detail .preview-switch {
+  display: none;
+}
+.shelf-detail .flow-preview {
+  min-height: 155px;
+  height: 155px;
+  padding: 14px;
+  gap: 10px;
+}
+.shelf-detail .flow-preview > strong {
+  font-size: 19px;
+  margin: 0;
+}
+.shelf-detail .flow-marker {
+  font-size: 8px;
+}
+.shelf-detail .flow-nodes {
+  gap: 6px;
+}
+.shelf-detail .flow-nodes > span {
+  padding: 8px;
+  font-size: 9px;
+}
+.shelf-detail .source-preview {
+  min-height: 155px;
+  height: 155px;
+  padding: 12px;
+}
+.shelf-detail .source-preview pre {
+  font-size: 8px;
+  line-height: 1.5;
+  margin: 8px 0;
+}
+.shelf-summary {
+  padding: 16px 22px;
+}
+.shelf-category {
+  color: var(--accent);
+  font-size: 10px;
+  margin: 0 0 9px;
+}
+.shelf-description {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 8px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.shelf-summary .case-link {
+  min-height: 44px;
+  width: 100%;
+  justify-content: space-between;
+  font-size: 12px;
+}
+.shelf-hint {
+  margin: 9px 0 0;
+  gap: 20px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.shelf-hint span {
+  white-space: nowrap;
+}
+.shelf-spine:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -5px;
+  border-radius: 12px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .shelf-project:not(.is-expanded):hover {
+    transform: translateY(-7px);
+    flex-grow: 1.35;
+    border-color: var(--accent);
+  }
+  .shelf-project:not(.is-expanded):hover h3 {
+    color: var(--accent);
+  }
+}
+@keyframes shelf-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 600px) {
+  .shelf-project {
+    flex: 0 0 76px;
+  }
+  .shelf-hint {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .shelf-spine {
+    padding: 20px 13px;
+  }
+  .is-expanded .shelf-spine {
+    padding: 16px;
+  }
+  .is-expanded .shelf-spine h3 {
+    font-size: 19px;
+  }
+  .shelf-summary {
+    padding: 15px 16px;
+  }
+  .shelf-category {
+    font-size: 9px;
+  }
+  .shelf-caption {
+    font-size: 8px;
+    letter-spacing: 0.08em;
+  }
+  .shelf-caption > span > span {
+    margin: 0 3px;
+  }
+  .shelf-detail .flow-nodes > span {
+    padding: 5px;
+    font-size: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelf-project,
+  .shelf-detail {
+    transition: none;
+    animation: none;
+  }
+  .shelf-project:not(.is-expanded):hover {
+    transform: none;
+  }
+}
+.motion-paused .shelf-project,
+.motion-paused .shelf-detail {
+  transition: none;
+  animation: none;
+}
+.motion-paused .shelf-project:not(.is-expanded):hover {
+  transform: none;
+}

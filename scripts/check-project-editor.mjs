@@ -1,0 +1,91 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import ts from "typescript";
+const load = async (path) => {
+  const source = await readFile(new URL(path, import.meta.url), "utf8");
+  const code = ts.transpileModule(source, {
+    compilerOptions: {
+      module: ts.ModuleKind.ESNext,
+      target: ts.ScriptTarget.ES2020,
+    },
+  }).outputText;
+  return import(
+    `data:text/javascript;base64,${Buffer.from(code).toString("base64")}`
+  );
+};
+const { parseProjects, serializeProjects, safeProjectUrl, loadProjects } =
+  await load("../src/portfolio/project-model.ts");
+const { projects } = await load("../src/portfolio/content.ts");
+assert.equal(parseProjects(serializeProjects(projects)).length, 8);
+const custom = {
+  ...projects[0],
+  id: "new-project",
+  name: "Local <script>text</script>",
+  repoUrl: "https://github.com/AjaySinghMehta/example",
+};
+assert.equal(
+  parseProjects(serializeProjects([custom]))[0].name,
+  custom.name,
+  "Content stays plain text; React escapes it when rendered",
+);
+assert.throws(
+  () => parseProjects(serializeProjects([projects[0], projects[0]])),
+  /unique/,
+);
+assert.throws(
+  () =>
+    parseProjects(
+      serializeProjects([{ ...custom, repoUrl: "javascript:alert(1)" }]),
+    ),
+  /HTTPS/,
+);
+assert.throws(
+  () =>
+    parseProjects(
+      serializeProjects([
+        { ...custom, demoUrl: "https://user:secret@example.com" },
+      ]),
+    ),
+  /HTTPS/,
+);
+assert.throws(
+  () => parseProjects(serializeProjects([{ ...custom, name: " " }])),
+  /name/,
+);
+assert.throws(
+  () =>
+    parseProjects(
+      serializeProjects([{ ...custom, tags: Array(9).fill("tool") }]),
+    ),
+  /8 technology/,
+);
+assert.throws(
+  () =>
+    parseProjects(serializeProjects([{ ...custom, status: "Fake launch" }])),
+  /statuses/,
+);
+assert.throws(() => parseProjects('{"version":2,"projects":[]}'), /version 1/);
+assert.throws(() => parseProjects(" ".repeat(200001)), /200 KB/);
+assert.throws(() => parseProjects('{"version":1,"projects":[null]}'), /object/);
+assert.deepEqual(
+  parseProjects(serializeProjects([])),
+  [],
+  "An intentionally empty collection remains empty",
+);
+assert.equal(safeProjectUrl("http://example.com"), false);
+assert.equal(safeProjectUrl("https://example.com"), true);
+assert.equal(safeProjectUrl(""), true);
+globalThis.localStorage = { getItem: () => serializeProjects([custom]) };
+assert.equal(loadProjects(projects).projects[0].id, custom.id);
+globalThis.localStorage = { getItem: () => "invalid" };
+assert.equal(loadProjects(projects).projects, projects);
+assert.ok(loadProjects(projects).warning);
+globalThis.localStorage = {
+  getItem: () => {
+    throw new Error("blocked");
+  },
+};
+assert.equal(loadProjects(projects).projects, projects);
+console.log(
+  "PASS: project import boundaries, URL safety, schema validation, persistence recovery, and empty collections",
+);
