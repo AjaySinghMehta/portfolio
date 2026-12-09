@@ -34,11 +34,11 @@ export const projects: Project[] = [
     role: "Model hosting & IVR integration",
     description:
       "Self-hosted LLM inference serving the live IVR workflow, connecting model deployment to real conversational systems.",
-    tags: ["vLLM", "Qwen3", "Azure GPU", "Docker"],
+    tags: ["vLLM", "Azure VMs", "Azure GPU", "Docker", "Qwen3"],
     challenge:
       "Make a hosted language model available to the IVR runtime while keeping model serving separate from call orchestration.",
     contribution:
-      "Hosted the LLM used by the IVR and connected the inference service to its conversational runtime. The inspected IVR configuration includes vLLM and Qwen3-14B-AWQ.",
+      "Hosted the LLM used by the IVR on Azure VM infrastructure and connected inference to its conversational runtime. Worked with GPU-backed serving, deployment configuration, and service connectivity. The inspected IVR configuration includes vLLM and Qwen3-14B-AWQ; model selection is specific to each deployment.",
     tradeoff:
       "Self-hosting provides deployment control while adding responsibility for GPU capacity, model configuration, and service availability. No latency or throughput benchmark is claimed here.",
     outcome:
@@ -63,6 +63,51 @@ export const projects: Project[] = [
       "The low-level RTC SDK gives explicit control over routing and session lifecycle, with more orchestration to own. Stale segments are dropped rather than played late.",
     outcome:
       "Live in Anuvadini Connect. My contribution is the realtime translation and audio-routing work within the product, not ownership of the entire meeting platform.",
+  },
+  {
+    id: "callconnect",
+    name: "Call Connect · translated calling",
+    title: "Your voice. Their language.",
+    category: "Voice AI",
+    status: "Prototype",
+    role: "Android app & translation integration",
+    description:
+      "A native Android calling app with separate speaking and listening languages, translated audio, and a dedicated realtime translation worker.",
+    tags: [
+      "Kotlin",
+      "Jetpack Compose",
+      "LiveKit",
+      "FastAPI",
+      "Azure Speech",
+      "Hosted LLM",
+    ],
+    challenge:
+      "Keep a one-to-one call alive across Android lifecycle changes while delivering each participant's translated speech to the correct listener.",
+    contribution:
+      "Built the native Kotlin/Compose calling client and integrated authenticated calling, LiveKit audio, background call lifecycle, and translation controls. The independent worker uses Azure for STT/TTS and a hosted LLM for translation, with recipient-specific audio tracks and a fallback to original speech when translation is unavailable.",
+    tradeoff:
+      "Calling and translation run as separate services. Continuous audio ingestion produces completed translated phrases; streamed LLM tokens do not mean word-by-word speech playback.",
+    outcome:
+      "Implemented Android demo and backend/worker integration in the local Call Connect project. This is distinct from Anuvadini Connect's meeting product; a complete production rollout and end-to-end device performance are not claimed.",
+  },
+  {
+    id: "callgw",
+    name: "CallGW · calling infrastructure",
+    title: "Make the connection work.",
+    category: "Voice AI",
+    status: "Professional work",
+    role: "Go gateway & Azure VM integration",
+    description:
+      "Calling gateway and translation-worker integration for Hyped, with hands-on deployment and connectivity work across Azure virtual machines.",
+    tags: ["Go", "Azure VMs", "WebSockets", "Apache", "Linux", "LiveKit"],
+    challenge:
+      "Connect the calling gateway to an independently deployed translation worker while keeping authentication and private service routing explicit.",
+    contribution:
+      "Worked on the Go calling gateway and its translation-worker integration, alongside Azure VM deployment, Linux service configuration, reverse-proxy routing, and authenticated service-to-service connectivity checks.",
+    tradeoff:
+      "Provider health, network reachability, and authenticated API access are different checks. A passing health endpoint alone does not prove that both participants hear translated audio in a real call.",
+    outcome:
+      "The recorded VM checks confirmed worker reachability and gateway authentication. The latest handoff still required a real translated-call validation after the gateway configuration switch; no end-to-end rollout success is inferred from those checks.",
   },
   {
     id: "retrieval",

@@ -17,7 +17,7 @@ assert.equal(
   projects.length,
   "Project IDs must be unique",
 );
-assert.equal(projects.filter((p) => p.category === "Voice AI").length, 3);
+assert.equal(projects.filter((p) => p.category === "Voice AI").length, 5);
 assert.equal(projects.filter((p) => p.category === "Agent systems").length, 2);
 assert.equal(stages.length, 4);
 assert.ok(

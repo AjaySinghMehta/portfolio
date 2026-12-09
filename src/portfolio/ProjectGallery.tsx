@@ -15,7 +15,6 @@ import {
   FiLayers,
   FiBarChart2,
   FiGithub,
-  FiPlus,
   FiEdit2,
   FiDownload,
   FiUpload,
@@ -727,16 +726,19 @@ export default function ProjectGallery({
   onSave,
   warning,
   navigationToken,
+  editorOpen,
+  onEditorClose,
 }: {
   projects: Project[];
   onSave: (p: Project[]) => boolean;
   warning: string;
   navigationToken: number;
+  editorOpen: boolean;
+  onEditorClose: () => void;
 }) {
   const [category, setCategory] = useState("All work");
   const [query, setQuery] = useState("");
   const [active, setActive] = useState<Project | null>(null);
-  const [editor, setEditor] = useState(false);
   useLayoutEffect(() => {
     setCategory("All work");
     setQuery("");
@@ -746,6 +748,8 @@ export default function ProjectGallery({
     "voice",
     "llm",
     "hyped",
+    "callconnect",
+    "callgw",
     "realtime",
     "retrieval",
     "stocks",
@@ -829,6 +833,7 @@ export default function ProjectGallery({
           key={`${category}:${query}:${navigationToken}`}
           projects={shown}
           onOpen={setActive}
+          suspended={!!active || editorOpen}
         />
       )}
       {!shown.length && (
@@ -847,30 +852,14 @@ export default function ProjectGallery({
           </button>
         </div>
       )}
-      <div className="studio-entry">
-        <div>
-          <FiPlus />
-          <div>
-            <strong>The collection keeps growing.</strong>
-            <p>A small workspace for adding the next thing I build.</p>
-          </div>
-        </div>
-        <button className="studio-button" onClick={() => setEditor(true)}>
-          Open project studio <FiArrowUpRight />
-        </button>
-      </div>
       {warning && (
         <p className="storage-note" role="status">
           {warning}
         </p>
       )}
       {active && <CaseStudy project={active} onClose={() => setActive(null)} />}
-      {editor && (
-        <Editor
-          projects={projects}
-          onSave={onSave}
-          onClose={() => setEditor(false)}
-        />
+      {editorOpen && (
+        <Editor projects={projects} onSave={onSave} onClose={onEditorClose} />
       )}
     </section>
   );

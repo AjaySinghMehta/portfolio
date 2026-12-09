@@ -51,6 +51,16 @@ const flows: Record<
     steps: ["Knowledge", "Retrieve", "Ground response"],
     caption: "Architecture sketch · work in progress",
   },
+  callconnect: {
+    title: "Your voice. Their language.",
+    steps: ["Android call", "LLM translation", "Listener audio"],
+    caption: "Architecture overview · Kotlin / LiveKit / Azure STT & TTS",
+  },
+  callgw: {
+    title: "From gateway to conversation.",
+    steps: ["Go gateway", "Private routing", "Speech worker"],
+    caption: "Deployment overview · Azure VMs / authenticated services",
+  },
   hyped: {
     title: "The call stays with you.",
     steps: ["Incoming call", "In-app", "Picture-in-Picture"],

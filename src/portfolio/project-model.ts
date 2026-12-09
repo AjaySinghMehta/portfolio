@@ -106,11 +106,12 @@ export function parseProjects(raw: string): Project[] {
   });
 }
 export function serializeProjects(projects: Project[]) {
-  return JSON.stringify({ version: 1, contentRevision: 2, projects }, null, 2);
+  return JSON.stringify({ version: 1, contentRevision: 3, projects }, null, 2);
 }
 export function loadProjects(
   defaults: Project[],
   previousDefaults: Project[] = [],
+  revisionTwoDefaults: Project[] = [],
 ): {
   projects: Project[];
   warning: string;
@@ -119,14 +120,16 @@ export function loadProjects(
     const raw = localStorage.getItem(PROJECT_STORAGE_KEY);
     if (!raw) return { projects: defaults, warning: "" };
     let saved = parseProjects(raw);
-    if (JSON.parse(raw).contentRevision !== 2 && previousDefaults.length) {
+    const revision = JSON.parse(raw).contentRevision;
+    const baseline = revision === 2 ? revisionTwoDefaults : previousDefaults;
+    if ((!revision || revision < 3) && baseline.length) {
       // Update only unchanged starter fields. Preserve edited fields, custom
       // projects, intentional removals, and unreadable storage.
-      const completeStarterSet = previousDefaults.every((old) =>
+      const completeStarterSet = baseline.every((old) =>
         saved.some((p) => p.id === old.id),
       );
       saved = saved.map((p) => {
-        const old = previousDefaults.find((item) => item.id === p.id);
+        const old = baseline.find((item) => item.id === p.id);
         const current = defaults.find((item) => item.id === p.id);
         if (!old || !current) return p;
         return Object.fromEntries(
@@ -145,7 +148,7 @@ export function loadProjects(
         saved.push(
           ...defaults.filter(
             (p) =>
-              !previousDefaults.some((old) => old.id === p.id) &&
+              !baseline.some((old) => old.id === p.id) &&
               !saved.some((item) => item.id === p.id),
           ),
         );

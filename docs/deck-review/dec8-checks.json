@@ -1,0 +1,24 @@
+{
+  "checks": [
+    "Autoplay starts",
+    "Autoplay continues across more than one complete recycling cycle",
+    "Hover no longer stops autoplay",
+    "Vertical wheel does not stop autoplay",
+    "Touch holds the deck during dragging",
+    "Touch release automatically resumes drift",
+    "Arrow navigation automatically resumes drift",
+    "Open case study holds the deck",
+    "Closing case study resumes drift",
+    "Explicit Pause remains paused",
+    "Explicit Play resumes",
+    "Studio is hidden; exactly seven footer taps open it",
+    "Navigation stays at viewport top after scrolling to footer",
+    "New case studies show verified app and Azure VM details",
+    "390px autoplay",
+    "390px sticky menu, all themes, seven-tap studio, and no overflow",
+    "320px autoplay",
+    "320px sticky menu, all themes, seven-tap studio, and no overflow",
+    "Reduced motion remains respected"
+  ],
+  "errors": []
+}

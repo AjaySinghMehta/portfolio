@@ -88,3 +88,6 @@ console.log(
 );
 
 assert.match((await ask("Hosted LLM")).text, /Qwen3/);
+assert.equal((await ask("Call Connect translation app")).sources[0].href, "#project-callconnect");
+assert.match((await ask("Call Connect translation app")).text, /Azure for STT\/TTS and a hosted LLM for translation/);
+assert.equal((await ask("Azure VM gateway")).sources[0].href, "#project-callgw");

@@ -74,6 +74,10 @@
   content: "";
   flex: 0 0 24px;
 }
+.deck-track.deck-drifting {
+  scroll-snap-type: none;
+  overflow-anchor: none;
+}
 .deck-card {
   position: relative;
   flex: 0 0 420px;
@@ -277,7 +281,7 @@
   .deck-card + .deck-card {
     margin-left: 12px;
   }
-  .deck-card:nth-child(even) {
+  .deck-card.deck-card-alternate {
     transform: translateY(7px) rotate(1deg);
   }
   .deck-card:focus-within {
@@ -322,10 +326,13 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .deck-play {
+    display: none;
+  }
   .deck-card,
   .deck-card:hover,
   .deck-card:focus-within,
-  .deck-card:nth-child(even),
+  .deck-card.deck-card-alternate,
   .deck-controls button {
     transform: none;
     transition: none;
@@ -334,9 +341,12 @@
     scroll-behavior: auto;
   }
 }
+.motion-paused .deck-play {
+  display: none;
+}
 .motion-paused .deck-card,
 .motion-paused .deck-card:hover,
 .motion-paused .deck-card:focus-within,
-.motion-paused .deck-card:nth-child(even) {
+.motion-paused .deck-card.deck-card-alternate {
   transform: none;
 }

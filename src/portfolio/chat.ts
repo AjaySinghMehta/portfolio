@@ -66,22 +66,30 @@ export async function getPortfolioReply(
       question.includes(p.name.toLowerCase()) ||
       (p.id.length > 2 && question.split(/\W+/).includes(p.id)),
   );
-  const topic = /\b(vllm|qwen\w*|hosted|hosting|inference)\b/.test(question)
-    ? "llm"
-    : /\b(rag|retriev\w*|knowledge|agentic)\b/.test(question)
-      ? "retrieval"
-      : /\b(translat\w*|livekit|languages)\b/.test(question)
-        ? "translation"
-        : /\b(stock\w*|analytics|market)\b/.test(question)
-          ? "stocks"
-          : /\b(android|hyped|picture-in-picture)\b/.test(question)
-            ? "hyped"
-            : /\b(realtime|speech-to-speech)\b/.test(question)
-              ? "realtime"
-              : /\b(voice|ivr|speech|barge|anuvadini)\b/.test(question)
-                ? "voice"
-                : "";
-  const selected = named || catalog.find((p) => p.id === topic);
+  const topic = /\b(call\s?connect)\b/.test(question)
+    ? "callconnect"
+    : /\b(callgw|gateway|azure\s+vm\w*)\b/.test(question)
+      ? "callgw"
+      : /\b(vllm|qwen\w*|hosted|hosting|inference)\b/.test(question)
+        ? "llm"
+        : /\b(rag|retriev\w*|knowledge|agentic)\b/.test(question)
+          ? "retrieval"
+          : /\b(translat\w*|livekit|languages)\b/.test(question)
+            ? "translation"
+            : /\b(stock\w*|analytics|market)\b/.test(question)
+              ? "stocks"
+              : /\b(android|hyped|picture-in-picture)\b/.test(question)
+                ? "hyped"
+                : /\b(realtime|speech-to-speech)\b/.test(question)
+                  ? "realtime"
+                  : /\b(voice|ivr|speech|barge|anuvadini)\b/.test(question)
+                    ? "voice"
+                    : "";
+  // Product aliases outrank generic words such as "translation" in the question.
+  const selected =
+    (["callconnect", "callgw"].includes(topic)
+      ? catalog.find((p) => p.id === topic)
+      : named) || catalog.find((p) => p.id === topic);
   if (selected)
     return {
       text: `${selected.name}\n\n${selected.contribution}\n\n${selected.tradeoff}\n\nStatus: ${selected.status}.`,
@@ -89,7 +97,7 @@ export async function getPortfolioReply(
     };
   if (/\b(stack|skills|tools|python|technolog\w*)\b/.test(question))
     return {
-      text: "His main toolkit includes Python, FastAPI, asyncio, WebSockets, Azure Speech, LiveKit, WebRTC, vLLM, Docker, Azure GPU infrastructure, PostgreSQL, and MongoDB. RAG and embeddings are part of his ongoing knowledge-layer work.",
+      text: "His main toolkit includes Python, Go, Kotlin, Jetpack Compose, FastAPI, asyncio, WebSockets, Azure Speech, LiveKit, WebRTC, vLLM, Docker, Azure VMs and GPU infrastructure, PostgreSQL, and MongoDB. RAG and embeddings are part of his ongoing knowledge-layer work.",
       sources: [{ label: "Engineering toolkit", href: "#toolkit" }],
     };
   if (/\b(where|based|city|from|live|location)\b/.test(question))

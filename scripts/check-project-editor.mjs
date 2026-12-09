@@ -16,7 +16,7 @@ const load = async (path) => {
 const { parseProjects, serializeProjects, safeProjectUrl, loadProjects } =
   await load("../src/portfolio/project-model.ts");
 const { projects } = await load("../src/portfolio/content.ts");
-assert.equal(parseProjects(serializeProjects(projects)).length, 9);
+assert.equal(parseProjects(serializeProjects(projects)).length, 11);
 const custom = {
   ...projects[0],
   id: "new-project",
@@ -103,3 +103,14 @@ assert.ok(!loadProjects(projects,legacyProjects).projects.some(p=>p.id==="llm"),
 globalThis.localStorage={getItem:()=>JSON.stringify({version:1,projects:[]})};
 assert.equal(loadProjects(projects,legacyProjects).projects.length,0);
 console.log("PASS: starter content upgrade preserves edited fields, custom projects, removals, and empty collections");
+
+const {revisionTwoProjects}=await load("../src/portfolio/revision-two-projects.ts");
+globalThis.localStorage={getItem:()=>JSON.stringify({version:1,contentRevision:2,projects:revisionTwoProjects.map(p=>p.id==="llm"?{...p,role:"My own model role"}:p)})};
+const latest=loadProjects(projects,legacyProjects,revisionTwoProjects).projects;
+assert.ok(latest.some(p=>p.id==="callconnect"));
+assert.ok(latest.some(p=>p.id==="callgw"));
+assert.equal(latest.find(p=>p.id==="llm").role,"My own model role");
+assert.match(latest.find(p=>p.id==="llm").contribution,/Azure VM/);
+globalThis.localStorage={getItem:()=>serializeProjects(latest.filter(p=>p.id!=="callgw"))};
+assert.ok(!loadProjects(projects,legacyProjects,revisionTwoProjects).projects.some(p=>p.id==="callgw"));
+console.log("PASS: revision 2 upgrades add Call Connect and CallGW while preserving edits and removals");

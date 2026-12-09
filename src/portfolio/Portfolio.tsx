@@ -1,6 +1,7 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile, projects, stages } from "./content";
 import { legacyProjects } from "./legacy-projects";
+import { revisionTwoProjects } from "./revision-two-projects";
 import "./portfolio.css";
 import ThemePicker from "./ThemePicker";
 import Companion from "./Companion";
@@ -32,7 +33,7 @@ export default function Portfolio() {
     return () => observer.disconnect();
   }, []);
   const [collection, setCollection] = useState(() =>
-    loadProjects(projects, legacyProjects),
+    loadProjects(projects, legacyProjects, revisionTwoProjects),
   );
   const [navigationToken, setNavigationToken] = useState(0);
   function saveProjects(next: Project[]) {
@@ -54,6 +55,21 @@ export default function Portfolio() {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
   const [motion, setMotion] = useState(true);
+  const [editorOpen, setEditorOpen] = useState(false);
+  const [studioTaps, setStudioTaps] = useState(0);
+  const lastStudioTap = useRef(0);
+  useEffect(() => {
+    if (!studioTaps) return;
+    const timeout = window.setTimeout(() => setStudioTaps(0), 2400);
+    return () => window.clearTimeout(timeout);
+  }, [studioTaps]);
+  function tapSignature() {
+    const now = performance.now();
+    const count = now - lastStudioTap.current < 2400 ? studioTaps + 1 : 1;
+    lastStudioTap.current = now;
+    setStudioTaps(count === 7 ? 0 : count);
+    if (count === 7) setEditorOpen(true);
+  }
   async function copyEmail() {
     try {
       await navigator.clipboard.writeText(profile.email);
@@ -70,47 +86,49 @@ export default function Portfolio() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="header shell">
-        <a href="#" className="wordmark" aria-label="Ajay Singh Mehta, home">
-          <span className="brand-symbol">
-            a<span>m</span>
-          </span>
-          <span>
-            AJAY MEHTA<span className="brand-sub">AI ENGINEER</span>
-          </span>
-        </a>
-        <ThemePicker />
-        <button
-          className="menu-toggle"
-          aria-expanded={menuOpen}
-          aria-controls="main-nav"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          {menuOpen ? "Close" : "Menu"}
-        </button>
-        <nav
-          id="main-nav"
-          aria-label="Main navigation"
-          className={menuOpen ? "nav open" : "nav"}
-        >
-          {[
-            ["Work", "#work"],
-            ["Approach", "#approach"],
-            ["About", "#about"],
-          ].map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setMenuOpen(false)}>
-              {label}
-            </a>
-          ))}
-          <a
-            className="nav-contact"
-            href="#contact"
-            onClick={() => setMenuOpen(false)}
-          >
-            Let’s talk <span aria-hidden="true">+</span>
+      <div className="header-bar">
+        <header className="header shell">
+          <a href="#" className="wordmark" aria-label="Ajay Singh Mehta, home">
+            <span className="brand-symbol">
+              a<span>m</span>
+            </span>
+            <span>
+              AJAY MEHTA<span className="brand-sub">AI ENGINEER</span>
+            </span>
           </a>
-        </nav>
-      </header>
+          <ThemePicker />
+          <button
+            className="menu-toggle"
+            aria-expanded={menuOpen}
+            aria-controls="main-nav"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            {menuOpen ? "Close" : "Menu"}
+          </button>
+          <nav
+            id="main-nav"
+            aria-label="Main navigation"
+            className={menuOpen ? "nav open" : "nav"}
+          >
+            {[
+              ["Work", "#work"],
+              ["Approach", "#approach"],
+              ["About", "#about"],
+            ].map(([label, href]) => (
+              <a key={href} href={href} onClick={() => setMenuOpen(false)}>
+                {label}
+              </a>
+            ))}
+            <a
+              className="nav-contact"
+              href="#contact"
+              onClick={() => setMenuOpen(false)}
+            >
+              Let’s talk <span aria-hidden="true">+</span>
+            </a>
+          </nav>
+        </header>
+      </div>
       <main id="main">
         <section className="hero shell" aria-labelledby="hero-title">
           <div className="hero-topline">
@@ -181,6 +199,8 @@ export default function Portfolio() {
           onSave={saveProjects}
           warning={collection.warning}
           navigationToken={navigationToken}
+          editorOpen={editorOpen}
+          onEditorClose={() => setEditorOpen(false)}
         />
         <section
           className="approach section"
@@ -281,10 +301,10 @@ export default function Portfolio() {
               conversations, and the workflows behind them.
             </p>
             <p>
-              I work across Python backends, real-time audio, and model serving.
-              I care about the details that make a system useful: context, turn
-              handling, reliable integrations, and knowing what happens when
-              things go wrong.
+              I work across Python and Go backends, real-time audio, model
+              serving, and Azure VM deployment. I care about the details that
+              make a system useful: context, turn handling, reliable
+              integrations, and knowing what happens when things go wrong.
             </p>
             <div className="education">
               <span>B.Tech · Computer Science & Engineering</span>
@@ -383,12 +403,14 @@ export default function Portfolio() {
                   "The runtime and infrastructure behind the experience.",
                 tags: [
                   "Python",
+                  "Go",
                   "FastAPI",
                   "asyncio",
                   "WebSockets",
                   "vLLM",
                   "Docker",
                   "Azure GPU",
+                  "Azure VMs",
                   "PostgreSQL",
                   "MongoDB",
                 ],
@@ -492,10 +514,15 @@ export default function Portfolio() {
         </section>
       </main>
       <footer className="shell footer">
-        <span>
+        <button className="footer-signature" onClick={tapSignature}>
           © {new Date().getFullYear()} {profile.name}
-        </span>
-        <span>Designed with intention. Built with curiosity.</span>
+        </button>
+        {studioTaps >= 4 && (
+          <span className="studio-unlock-hint" role="status">
+            {7 - studioTaps} more taps to open project studio.
+          </span>
+        )}
+        <span className="footer-motto">Designed with intention. Built with curiosity.</span>
         <button onClick={() => setMotion(!motion)} aria-pressed={!motion}>
           {motion ? "Pause motion" : "Enable motion"}
         </button>

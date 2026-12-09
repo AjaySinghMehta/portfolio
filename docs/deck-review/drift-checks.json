@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Cards drift left to right at approximately 30 pixels/second",
+    "Hover pauses drift",
+    "Keyboard focus pauses drift",
+    "Loop seam preserves visible positions without duplicate cards or IDs",
+    "Explicit pause and play work",
+    "Opening a case study stops automatic drift",
+    "Single filtered result stays still",
+    "Global Pause motion stops drift",
+    "System reduced motion stops drift",
+    "390px: drift works, touch stops it, no page overflow",
+    "320px: drift works, touch stops it, no page overflow"
+  ],
+  "errors": []
+}
