@@ -11,8 +11,8 @@ const compiled = ts.transpileModule(source, {
 const { themes, initialTheme, validTheme } = await import(
   `data:text/javascript;base64,${Buffer.from(compiled).toString("base64")}`
 );
-assert.equal(themes.filter((t) => t.mode === "light").length, 3);
-assert.equal(themes.filter((t) => t.mode === "dark").length, 3);
+assert.equal(themes.filter((t) => t.mode === "light").length, 6);
+assert.equal(themes.filter((t) => t.mode === "dark").length, 6);
 for (const theme of themes) {
   assert.ok(validTheme(theme.id));
   Object.defineProperty(globalThis, "localStorage", {
@@ -77,5 +77,5 @@ for (const theme of themes) {
   }
 }
 console.log(
-  "PASS: six themes, persisted preference, invalid/blocked storage fallback, and core text contrast",
+  "PASS: twelve themes, persisted preference, invalid/blocked storage fallback, and core text contrast",
 );

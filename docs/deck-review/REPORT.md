@@ -1,5 +1,9 @@
 # Stacked project deck — 7 December 2026
 
+## Editor access fix — 9 December 2026
+
+The countdown toast could cover the footer signature and intercept repeated clicks. It has been removed, along with its overlay styles. Seven taps still open Project studio, and Shift-click on the footer name now opens it immediately on a laptop. README instructions reflect both routes. Browser verification uses fixed screen coordinates instead of relocating the button between clicks, which better reproduces the reported problem.
+
 ## Follow-up — 8 December 2026
 
 The drift previously stopped permanently after a touch, wheel event, or arrow click, and any retained focus could also hold it. Those actions no longer set the explicit Pause state. Hover and vertical scrolling keep the cards moving at the same speed; a touch release, horizontal scroll, or arrow interaction holds movement for 1.6 seconds and then resumes. Dialogs suspend the deck while open. Only keyboard-visible focus, deliberate Pause, or global/system motion settings keep it stopped. Browser checks cover automatic recovery and repeated recycling, not just the first few seconds of movement.

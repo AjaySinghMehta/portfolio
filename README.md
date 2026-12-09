@@ -18,7 +18,7 @@ The active hero now features Pip, a cursor-aware SVG companion that moves into a
 
 ## Project studio
 
-Scroll to the footer and tap **© [year] Ajay Singh Mehta seven times**, with less than 2.4 seconds between taps. The last three taps show a countdown; the seventh opens Project studio. The signature is also a keyboard-operable button. Add a project or select an existing one, enter the case study and optional HTTPS repository/demo links, then save. The preview updates as you type. On mobile, use **Preview your card** when needed. Removal and collection replacement support undo until the studio closes. This is a hidden convenience shortcut, not authentication.
+Scroll to the footer and **hold Shift while clicking © [year] Ajay Singh Mehta** to open Project studio immediately. Alternatively, tap the name seven times, with less than 2.4 seconds between taps. No popup interrupts the sequence. The signature is also a keyboard-operable button. Add a project or select an existing one, enter the case study and optional HTTPS repository/demo links, then save. The preview updates as you type. On mobile, use **Preview your card** when needed. Removal and collection replacement support undo until the studio closes. This is a hidden convenience shortcut, not authentication.
 
 Changes persist in localStorage on this browser/origin only. **Export all** downloads a versioned JSON backup; **Import** accepts that file or pasted JSON and previews the replacement before applying it. **Restore starter collection** restores the eleven starter projects, with undo. This is a local editing workspace, not authenticated administration or a shared CMS. Save before closing the studio; unfinished form drafts are not persisted.
 

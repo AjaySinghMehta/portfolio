@@ -63,7 +63,12 @@ export default function Portfolio() {
     const timeout = window.setTimeout(() => setStudioTaps(0), 2400);
     return () => window.clearTimeout(timeout);
   }, [studioTaps]);
-  function tapSignature() {
+  function tapSignature({ shiftKey }: { shiftKey: boolean }) {
+    if (shiftKey) {
+      setStudioTaps(0);
+      setEditorOpen(true);
+      return;
+    }
     const now = performance.now();
     const count = now - lastStudioTap.current < 2400 ? studioTaps + 1 : 1;
     lastStudioTap.current = now;
@@ -517,11 +522,6 @@ export default function Portfolio() {
         <button className="footer-signature" onClick={tapSignature}>
           © {new Date().getFullYear()} {profile.name}
         </button>
-        {studioTaps >= 4 && (
-          <span className="studio-unlock-hint" role="status">
-            {7 - studioTaps} more taps to open project studio.
-          </span>
-        )}
         <span className="footer-motto">Designed with intention. Built with curiosity.</span>
         <button onClick={() => setMotion(!motion)} aria-pressed={!motion}>
           {motion ? "Pause motion" : "Enable motion"}

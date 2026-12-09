@@ -73,26 +73,9 @@ summary:focus-visible {
   background: transparent;
   text-align: left;
 }
-.studio-unlock-hint {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 70;
-  background: var(--panel);
-  color: var(--text);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px;
-  box-shadow: 0 8px 28px #0002;
-}
 @media (max-width: 650px) {
   .header-bar .header {
     height: 76px;
-  }
-  .studio-unlock-hint {
-    bottom: 110px;
-    left: 16px;
-    right: 16px;
   }
 }
 .wordmark {

@@ -46,7 +46,7 @@ export default function ThemePicker() {
       <div className="theme-popover">
         <div className="theme-heading">
           <strong>Make yourself at home.</strong>
-          <span>Six palettes. Same engineer.</span>
+          <span>{themes.length} palettes. Same engineer.</span>
         </div>
         {(["light", "dark"] as const).map((mode) => (
           <div
@@ -73,7 +73,7 @@ export default function ThemePicker() {
                       } as CSSProperties
                     }
                   >
-                    <span className="theme-swatch">
+                    <span className="theme-swatch" aria-hidden="true">
                       <i />
                       <i />
                       <i />
